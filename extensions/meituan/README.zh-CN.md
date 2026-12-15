@@ -14,10 +14,10 @@
 | 项目 | 内容 |
 |---|---|
 | npm 包 | `@partme.ai/openclaw-meituan` |
-| 当前版本 | `2026.7.1` |
+| 当前版本 | `2026.12.15` |
 | 插件 ID | `meituan` |
 | Channel ID | — |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | 源码目录 | `extensions/meituan` |
 
 ## 2. 一眼看懂
@@ -72,7 +72,7 @@ Agent 美团业务请求
 ## 5. 快速开始
 
 ```bash
-openclaw plugins install "@partme.ai/openclaw-meituan@2026.7.1"
+openclaw plugins install "@partme.ai/openclaw-meituan@2026.12.15"
 ```
 
 安装后先按最小权限配置，再启动 Gateway；生产环境应在隔离配置目录中完成连通性、权限和失败恢复验证。
@@ -112,7 +112,7 @@ pnpm --filter "@partme.ai/openclaw-meituan" build
 <!-- README_STANDARD_END -->
 
 
-OpenClaw 2026.7.1 的美团技术服务合作中心 MTOp OpenAPI capability。它不是聊天渠道，也不虚构订单、评价或核销接口；实际 API 路径和 `businessId` 必须来自你的美团应用后台与对应业务文档，并通过配置白名单开放给 Agent。
+OpenClaw 2026.12.11 的美团技术服务合作中心 MTOp OpenAPI capability。它不是聊天渠道，也不虚构订单、评价或核销接口；实际 API 路径和 `businessId` 必须来自你的美团应用后台与对应业务文档，并通过配置白名单开放给 Agent。
 
 ## 能力边界
 

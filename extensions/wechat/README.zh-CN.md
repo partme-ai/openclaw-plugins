@@ -14,10 +14,10 @@
 | 项目 | 内容 |
 |---|---|
 | npm 包 | `@partme.ai/weixin` |
-| 当前版本 | `2026.7.1` |
+| 当前版本 | `2026.12.15` |
 | 插件 ID | `wechat` |
 | Channel ID | `openclaw-weixin` |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | 源码目录 | `extensions/wechat` |
 
 ## 2. 一眼看懂
@@ -72,7 +72,7 @@
 ## 5. 快速开始
 
 ```bash
-openclaw plugins install "@partme.ai/weixin@2026.7.1"
+openclaw plugins install "@partme.ai/weixin@2026.12.15"
 ```
 
 安装后先按最小权限配置，再启动 Gateway；生产环境应在隔离配置目录中完成连通性、权限和失败恢复验证。
@@ -112,7 +112,7 @@ pnpm --filter "@partme.ai/weixin" build
 <!-- README_STANDARD_END -->
 
 
-`@partme.ai/weixin` 把个人微信账号接入 OpenClaw 2026.7.1，支持扫码登录、多账号在线、私聊上下文隔离，以及文本和媒体消息收发。
+`@partme.ai/weixin` 把个人微信账号接入 OpenClaw 2026.12.11，支持扫码登录、多账号在线、私聊上下文隔离，以及文本和媒体消息收发。
 
 插件 ID 是 `wechat`，Channel ID 是 `openclaw-weixin`；完整命令和后端协议字段见 [README.md](./README.md)。
 

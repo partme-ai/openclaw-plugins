@@ -133,7 +133,7 @@ async function loadKfOutboundMediaBuffer(params: {
 
   const wecomConfig = getWecomKfChannelBlock(params.cfg) as WecomConfig | undefined;
   const allowedRoots = await getExtendedMediaLocalRoots(wecomConfig);
-  const guarded = await readGuardedLocalMediaFile({ filePath: source, allowedRoots });
+  const guarded = await readGuardedLocalMediaFile({ filePath: source, allowedRoots, maxBytes: 20 * 1024 * 1024 });
   if (!guarded.ok) {
     throw new Error(guarded.error);
   }

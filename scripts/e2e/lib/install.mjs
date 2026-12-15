@@ -9,7 +9,7 @@ import { basename, isAbsolute, join, relative, resolve } from "node:path";
 import { MESSAGE_SDK, PLUGIN_REGISTRY, resolvePlugins } from "./registry.mjs";
 import { OPENCLAW_BIN, PROFILE, REPO_ROOT, STATE_DIR } from "./utils.mjs";
 
-const TOOL_PATH = `/opt/homebrew/bin:${process.env.PATH ?? ""}`;
+const TOOL_PATH = `${process.env.PATH ?? ""}:/opt/homebrew/bin`;
 const APPROVED_E2E_CAPABILITIES = {
   amap: { amapWebService: true },
   mtls: { security: true, mtls: true, tls: true, authentication: true, reverseProxy: true, websocketProxy: true },
@@ -31,33 +31,33 @@ const APPROVED_E2E_CAPABILITIES = {
 // Exact reviewed E2E package snapshots. Update only after reviewing the changed
 // package, including dist; this does not claim a complete runtime surface list.
 const APPROVED_E2E_ARTIFACT_SHA256 = {
-  wecom: "9744411162131e888ded53f95742aaf1b69340b13daae914393ed02f10be6790",
-  "wechat-ipad": "db2202c04bd8b6f3d155f6232e6147ca785a91e33f4e1be27b583cd7c461cd23",
-  rednode: "4d459de8cb1793ce46de2616c84dfa6762d0af2b653ed6fe5b004a2b611e5e15",
-  amap: "c27e9ab7f25e8c768274d3249a4fef2b5c56cfa9d2008c845c11f2904684ba4b",
-  bridge: "58c94421683e7c2d1998df5d3a9d8dbe4f555f2bacffe54546eb8a0166a7c048",
-  mtls: "c8d393078854081b0cc95d8aa6f139cea013ebe33ffa04acaac9847786fa9b92",
-  oauth2: "ac4fb2c3531ecd49db92e8fe1a9f8644d105eabc85ce1cf8ac073126035dc299",
-  knowledge: "7c5eb7d82954f6decd8e4cf64d0f5052edc884597d424807c51424ef510a2c99",
-  memory: "7432bfb1a77b396a3bdc0f2f6da69efef4669b76d5e0ce78f823b99d0349eee9",
-  openmem: "55b42dac4b1c41e4e3bbba0a71d8d1326fa2501e3ecbe7305d00049951954e65",
-  router: "e9db8c85bc21a1c5688945d4f44f27ee2b4ccd72319997ddb144bb9230dee68e",
-  gotify: "62963360712ed5f70763a037140ed16f3d8468945fc92a1d5b32802958928a94",
-  douyin: "918f544f4561c6ade824dd3f1378dd0be9afa46fdccef9e87d6dd9022ccd39f2",
-  "wecom-kf": "bb2df1376a2d4bcaa0394d9a60b396636b0f5e4237fa194e5c2ce55e0f0b6105",
-  tracing: "5aa9277bfb657deb6c3d34880d038a8ad2cb5255af9b49d232e5374a94939b6e",
-  mqtt: "38de2b6f5a82f3b07888c5dbf552dac588fe3d003e853c40218992e1279ff115",
-  "web-mqtt": "ffbcf96f7bfe1a396c846016ba3c3ad8849c7dd1536a1268f0cd26ef7794d856",
-  "web-socket": "f561511859b2c259ee90244c0c04979d34d8dab66331988970e373ec38a4735e",
-  rabbitmq: "5d173ea4d78d8d13b8a30c080ab50526e60d761f8f5d1f7dd7a7e9cc996fb4c3",
-  "redis-stream": "bc517ab8b3c0b6badc1cb258ef3b5fdbc9e5dc1b2d08963b94bb187e097d4e19",
-  rocketmq: "cefaa0c7e69a8ae86647e04079c61b2268987ac1b5ab1d9428f828a2f4aafe25",
-  meituan: "9f4966f98a8d2a270a4af784876edefe83695afab09c02b18d570ffb0fd898b3",
-  prometheus: "b95ac64670a43e44df8b2d5d9f9d174c4cb9a389589684461b4604e7f9fc0e40",
-  nacos: "645767de464adb965faa0c84e51c41e6a5974a5edea8a2bb4881a265f6c81bfe",
-  stomp: "833186ccd1fa69d97876275fd035be9df83538626a3b212900d3fbd36cccd90f",
-  "web-stomp": "a48ea7a75d7cda9d2453677dfd792f7c8375f220092475b7a96b972d25081aba",
-  wechat: "ba71780054f6315bebcd53a4a3b0616467df538ba08633f0c033c5aa3dd758f6",
+  wecom: "6f02f57fdbab65125ea39deefd2c4de7dfae7b060d93a2e910dbeafdf5ada1ec",
+  "wechat-ipad": "6d84bf15c36c6e02d06a89ed87c8e71678c3459686009b6e40275401dcbfabdd",
+  rednode: "a7b3179a638a9e75a28fb63fba223b6824b1696b658ff7c0dbd7256fca2c4945",
+  amap: "371878914573515590fecad8dc32b4d890d0a444be80a7661050b2c98beb2d45",
+  bridge: "d558589a017f15341fabb56b7205cb2a745a2478087e06c1d7b84d827dda9041",
+  mtls: "3aedd86a1c20901159f4d01ad77d12b9db8b4c27a3a7c6dc945c50ef5a95d750",
+  oauth2: "7edc5e27097159d41aca4d8f76b39bf079a1600c0371484f877f3fd023656f41",
+  knowledge: "9a3f77a48bf9bc78d25aa17763e910e2f59c630f15c8698aad05790567b10638",
+  memory: "c018cd53b0a2fb86e7a099b9fd345c8a8990968e0ef115846401fa52776af393",
+  openmem: "333d916b5537dc996f2ff4e5f927951c664e51709cbf413ba7c631c68c150aa0",
+  router: "48936ace0916f3ce2d1a7df738ace0e397ac9cf30a42d0ca7cd8f4f3e28a32a5",
+  gotify: "9082c9c43e08c7f63626cceae6cdba75a808da88c8005b9d831b124752024f13",
+  douyin: "a2bf804f0aefc66120999ae08d0c5caefbfa3e20a4e1ed51326ea411c1d6c060",
+  "wecom-kf": "77ce7da4c8505ad4a50d11078cd7d4f84725cbed334cd6654c5f0a2d24572501",
+  tracing: "08a3594a2959f39cc3b6c742b1c21bb38b1d445dc149c2acb6ce7d8ca5f0f086",
+  mqtt: "22e8c2d36734a5b1d2dc290fbf5bca1901cfe629c997caae1aff04f213041d01",
+  "web-mqtt": "4e7e4b30532a31da0e75c6e6bfbd3a06b53d9e898ee8085196dce0bf22dedbff",
+  "web-socket": "6864c556f3a4dcc629c369190827f19802320fcc10cf0e8c6897e12bd2573708",
+  rabbitmq: "b01b64666b0d8c5b7d901cbdc86b2c5d6ef8db9a92a2af18727a34b9709747f5",
+  "redis-stream": "a29820cf2452844d773fbf3b19d07501117a8535fb44f0670a869ff0e7fbef5b",
+  rocketmq: "f4fb25eb1d4cc7047f6e29067ed7cda86eaf2e3a708fe31b09694488d78ecfde",
+  meituan: "c96543691410a5b0505915277bab7f096cec2c76a04a57368d58cdfeb582518d",
+  prometheus: "d1ebe6d505e97c8e1c7036909a925b4e9e054a71cc2f974d222f9438f9a7a285",
+  nacos: "392b07b43132bddb1a1fdfb0c66c2dcd9b1a9a640843d2d4d7bfbf8e8a82dd88",
+  stomp: "42fc87cf6f1d8bc3e5221348022e28b20f96252d0232a21d8eebeb5ee6be3fa1",
+  "web-stomp": "eda5dae9c2b924d60c1b3e3e62139a681ef3f4768176fa38e8624aa8f666e0a0",
+  wechat: "11e13286e81e1dc01b8f53cdc9a044427d84ed9fe5bc0725ac6ced6a39c288bf",
 };
 const REVIEWED_CONSENT_IDS = new Set(Object.keys(APPROVED_E2E_ARTIFACT_SHA256));
 
@@ -118,7 +118,7 @@ export function trustedE2ELinkArgs(pluginDir, extPath, repoRoot = REPO_ROOT, sta
       const pkg = JSON.parse(readFileSync(join(path, "package.json"), "utf8"));
       const actual = manifest.capabilities;
       const actualCapabilities = actual === undefined ? {} : actual;
-      if (manifest.id !== pluginId || pkg.name !== definition.filter) {
+      if (manifest.id !== (definition.manifestId ?? pluginId) || pkg.name !== definition.filter) {
         throw new Error(`Refusing install for changed ${pluginId} package identity`);
       }
       if (approvedCapabilities && (typeof actualCapabilities !== "object" || actualCapabilities === null ||

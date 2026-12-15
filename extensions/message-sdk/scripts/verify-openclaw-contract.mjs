@@ -50,6 +50,10 @@ if (
 }
 
 const requiredExports = {
+  "media-runtime": ["fetchRemoteMedia"],
+  "security-runtime": ["readRegularFile"],
+  "reply-payload": ["resolveSendableOutboundReplyParts"],
+  "ssrf-runtime": ["fetchWithSsrFGuard"],
   "hook-runtime": ["buildCanonicalSentMessageHookContext", "fireAndForgetHook", "toPluginMessageContext", "toPluginMessageSentEvent"],
   "plugin-runtime": ["getGlobalHookRunner"],
   "channel-outbound": ["sanitizeForPlainText", "createTypingCallbacks", "createChannelMessageReplyPipeline", "createReplyPrefixContext", "formatChannelProgressDraftLineForEntry", "isChannelProgressDraftWorkToolName"],
@@ -76,6 +80,13 @@ for (const [subpath, names] of Object.entries(requiredExports)) {
   }
 }
 
+const { preprocessOutboundReply, resolveTextChunksWithFallback, getPathGuard } = await import("../dist/index.js");
+const reply = await preprocessOutboundReply({ payload: { text: "你好", mediaUrl: "https://example.org/p.png" } });
+if (reply.text !== "你好" || reply.mediaUrls[0] !== "https://example.org/p.png") failures.push("reply payload");
+const chunks = await resolveTextChunksWithFallback("你😀好", 2);
+if (chunks.length !== 2 || chunks[0] !== "你😀") failures.push("reply chunks");
+const file = await (await getPathGuard()).readRegularFile(import.meta.filename, { rootDir: import.meta.dirname });
+if (!Buffer.isBuffer(file) || !file.equals(readFileSync(import.meta.filename))) failures.push("file access");
 if (failures.length > 0) {
   console.error(
     `message-sdk OpenClaw contract verification failed:\n${failures.join("\n")}`,

@@ -5,7 +5,7 @@
  * NACK 诊断前，必须遮蔽 URL userinfo、当前配置凭据并移除控制字符，避免状态面泄漏秘密。
  */
 import type { RabbitmqConfig } from "../config.js";
-import { redactSensitiveText as redactOpenClawSensitiveText } from "openclaw/plugin-sdk/security-runtime";
+import { redactSensitiveText as redactOpenClawSensitiveText } from "openclaw/plugin-sdk/logging-core";
 
 export function redactRabbitmqError(value: unknown, config?: RabbitmqConfig | null): string {
   // 静态 ESM 导入保证生产 Gateway 一定执行 OpenClaw 官方安全规则。

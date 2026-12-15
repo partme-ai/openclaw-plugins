@@ -24,10 +24,10 @@ Provides MQTT channel access for web clients. Component type: **MQTT/WebSocket w
 | Item | Value |
 |---|---|
 | npm package | `@partme.ai/openclaw-web-mqtt` |
-| Version | `2026.7.1` |
+| Version | `2026.12.15` |
 | Plugin ID | `web-mqtt` |
 | Channel ID | `mqtt-ws` |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | Source | `extensions/web-mqtt` |
 
 ## 2. At a glance
@@ -82,7 +82,7 @@ Failure path: Any failed stage: record a diagnosable error, then retry, reject, 
 ## 5. Quick start
 
 ```bash
-openclaw plugins install "@partme.ai/openclaw-web-mqtt@2026.7.1"
+openclaw plugins install "@partme.ai/openclaw-web-mqtt@2026.12.15"
 ```
 
 Start with least-privilege configuration, then launch the Gateway. Validate connectivity, authorization, and recovery in an isolated profile before production use.
@@ -229,7 +229,7 @@ sequenceDiagram
 
 ### Prerequisites
 
-- OpenClaw `>= 2026.7.1`
+- OpenClaw `>= 2026.11.3`
 - Node.js `>=22.22.3 <23`, `>=24.15.0 <25`, or `>=25.9.0`
 
 ### Install
@@ -238,7 +238,7 @@ sequenceDiagram
 openclaw plugins install @partme.ai/openclaw-web-mqtt
 ```
 
-Requires `@partme.ai/openclaw-message-sdk >= 2026.7.1`.
+Requires `@partme.ai/openclaw-message-sdk >= 2026.12.15`.
 
 ### Minimal config (`openclaw.json`)
 

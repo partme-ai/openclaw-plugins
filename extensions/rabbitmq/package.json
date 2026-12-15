@@ -1,6 +1,6 @@
 {
   "name": "@partme.ai/openclaw-rabbitmq",
-  "version": "2026.11.16",
+  "version": "2026.12.15",
   "description": "RabbitMQ channel plugin for OpenClaw with multi-agent async collaboration and topic subscription support.",
   "type": "module",
   "main": "dist/index.js",
@@ -44,9 +44,10 @@
   },
   "dependencies": {
     "amqplib": "^0.10.4",
-    "@partme.ai/openclaw-message-sdk": "workspace:^2026.11.16"
+    "@partme.ai/openclaw-message-sdk": "workspace:^2026.12.15"
   },
   "devDependencies": {
+    "openclaw": "2026.12.11",
     "@types/amqplib": "^0.10.5",
     "@types/node": "^22.0.0",
     "@vitest/coverage-v8": "^4.1.4",
@@ -79,8 +80,8 @@
       "minHostVersion": ">=2026.11.3"
     },
     "build": {
-      "openclawVersion": "2026.11.3",
-      "pluginSdkVersion": "2026.11.3"
+      "openclawVersion": "2026.12.11",
+      "pluginSdkVersion": "2026.12.11"
     },
     "compat": {
       "pluginApi": ">=2026.11.3",

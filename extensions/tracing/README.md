@@ -14,10 +14,10 @@ Provides end-to-end Agent correlation and pluggable export. Component type: **Di
 | Item | Value |
 |---|---|
 | npm package | `@partme.ai/openclaw-tracing` |
-| Version | `2026.7.1` |
+| Version | `2026.12.15` |
 | Plugin ID | `tracing` |
 | Channel ID | — |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | Source | `extensions/tracing` |
 
 ## 2. At a glance
@@ -72,7 +72,7 @@ Failure path: Any failed stage: record a diagnosable error, then retry, reject, 
 ## 5. Quick start
 
 ```bash
-openclaw plugins install "@partme.ai/openclaw-tracing@2026.7.1"
+openclaw plugins install "@partme.ai/openclaw-tracing@2026.12.15"
 ```
 
 Start with least-privilege configuration, then launch the Gateway. Validate connectivity, authorization, and recovery in an isolated profile before production use.
@@ -112,7 +112,7 @@ The original configuration tables, protocol details, examples, and troubleshooti
 <!-- README_STANDARD_END -->
 
 
-Production-oriented message and tool tracing for OpenClaw 2026.7.1.
+Production-oriented message and tool tracing for OpenClaw 2026.12.11.
 
 [简体中文](./README.zh-CN.md) | [English](./README.md)
 
@@ -175,7 +175,7 @@ openclaw plugins install @partme.ai/openclaw-tracing
 ```
 
 The manifest ID is `tracing`. Canonical plugin configuration belongs under
-`plugins.entries.tracing.config`. OpenClaw 2026.7.1 also requires
+`plugins.entries.tracing.config`. OpenClaw 2026.12.11 also requires
 `plugins.entries.tracing.hooks.allowConversationAccess=true` so the protected
 `agent_end` fallback can close traces for custom channel dispatchers:
 
@@ -297,7 +297,7 @@ diagnostics and log even if a later Span succeeds.
   outcomes can be ambiguous.
 - `captureMessageBody` is disabled by default. Enabling it requires a data
   classification, access-control, and retention review.
-- OpenClaw 2026.7.1 `security-runtime` is statically imported in the ESM bundle. Span names,
+- OpenClaw 2026.12.11 `security-runtime` is statically imported in the ESM bundle. Span names,
   attributes, backend errors, and query results share the same credential/control-character/length
   boundary before they reach memory, files, logs, or OTLP.
 - `otlpHeaders` may contain credentials. Values are not returned by the plugin, but the OpenClaw
@@ -319,5 +319,5 @@ pnpm build
 npm pack --dry-run
 ```
 
-The package and manifest version are `2026.7.1`; OpenClaw `>=2026.7.1` and
+The package and manifest version are `2026.12.15`; OpenClaw `>=2026.11.3` and
 Node.js `>=22` are required.

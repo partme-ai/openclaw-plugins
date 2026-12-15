@@ -24,10 +24,10 @@
 | 项目 | 内容 |
 |---|---|
 | npm 包 | `@partme.ai/openclaw-prometheus` |
-| 当前版本 | `2026.7.1` |
+| 当前版本 | `2026.12.15` |
 | 插件 ID | `prometheus` |
 | Channel ID | — |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | 源码目录 | `extensions/prometheus` |
 
 ## 2. 一眼看懂
@@ -82,7 +82,7 @@ Prometheus 指标
 ## 5. 快速开始
 
 ```bash
-openclaw plugins install "@partme.ai/openclaw-prometheus@2026.7.1"
+openclaw plugins install "@partme.ai/openclaw-prometheus@2026.12.15"
 ```
 
 安装后先按最小权限配置，再启动 Gateway；生产环境应在隔离配置目录中完成连通性、权限和失败恢复验证。
@@ -311,7 +311,7 @@ subagent 状态则使用固定桶。工具错误率 SLI 会跨全部 `tool` 标�
 
 ### 前置条件
 
-- OpenClaw `>= 2026.7.1`
+- OpenClaw `>= 2026.11.3`
 - Node.js `22+`
 
 ### 安装
@@ -405,12 +405,12 @@ pnpm install
 pnpm run build
 pnpm test
 
-# 从构建、打包、隔离安装到真实 OpenClaw 2026.7.1 HTTP 路由的完整门禁
+# 从构建、打包、隔离安装到真实 OpenClaw 2026.12.11 HTTP 路由的完整门禁
 OPENCLAW_E2E_HOST_GATEWAY=1 node scripts/e2e/run-e2e.mjs --plugins prometheus --skip-browser
 ```
 
 统一 E2E 使用一次性隔离 profile，验证匿名/错误 Bearer 返回 401、正确 Token 抓取、
-`openclaw_up`、2026.7.1 build info、健康/RPC 状态、POST 405、exact 路由和 25 路并发抓取。
+`openclaw_up`、2026.12.15 build info、健康/RPC 状态、POST 405、exact 路由和 25 路并发抓取。
 
 ## 发版注意
 

@@ -18,7 +18,7 @@
 
 | Plugin Version | OpenClaw Version | Status           |
 | -------------- | ---------------- | ---------------- |
-| 2026.7.1       | `>=2026.7.1`     | Current baseline |
+| 2026.12.15       | `>=2026.12.15`     | Current baseline |
 
 The plugin checks the host version at startup and refuses to load when the running OpenClaw version is outside the supported range.
 
@@ -172,7 +172,7 @@ pnpm test
 
 | Symptom                         | Fix                                                                              |
 | ------------------------------- | -------------------------------------------------------------------------------- |
-| `requires OpenClaw >=2026.7.1`  | Upgrade OpenClaw before enabling this plugin                                     |
+| `requires OpenClaw >=2026.11.3`  | Upgrade OpenClaw before enabling this plugin                                     |
 | Channel is OK but not connected | Ensure `plugins.entries.wechat.enabled` is `true`, then restart Gateway |
 | Multiple accounts share context | Set `session.dmScope` to `per-account-channel-peer`                              |
 | Login session expired           | Run `openclaw channels login --channel openclaw-weixin` again                    |

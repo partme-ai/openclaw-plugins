@@ -4,7 +4,7 @@
 
 **OpenClaw plugin — Nacos Config Center merge and Gateway / Hooks naming registration**
 
-![npm](https://img.shields.io/badge/npm-2026.7.1-blue)
+![npm](https://img.shields.io/badge/npm-2026.12.15-blue)
 ![Node](https://img.shields.io/badge/Node.js-22+-green)
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Nacos](https://img.shields.io/badge/Nacos-SDK-orange)
@@ -25,10 +25,10 @@ Provides configuration sync, rollback backups, and Gateway registration. Compone
 | Item | Value |
 |---|---|
 | npm package | `@partme.ai/openclaw-nacos` |
-| Version | `2026.7.1` |
+| Version | `2026.12.15` |
 | Plugin ID | `nacos` |
 | Channel ID | — |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | Source | `extensions/nacos` |
 
 ## 2. At a glance
@@ -83,7 +83,7 @@ Failure path: Any failed stage: record a diagnosable error, then retry, reject, 
 ## 5. Quick start
 
 ```bash
-openclaw plugins install "@partme.ai/openclaw-nacos@2026.7.1"
+openclaw plugins install "@partme.ai/openclaw-nacos@2026.12.15"
 ```
 
 Start with least-privilege configuration, then launch the Gateway. Validate connectivity, authorization, and recovery in an isolated profile before production use.
@@ -223,7 +223,7 @@ flowchart LR
 
 #### Prerequisites
 
-- [OpenClaw](https://github.com/openclaw/openclaw) **2026.7.1+** (see `peerDependencies` and `openclaw.compat` / `openclaw.build` in `package.json`)
+- [OpenClaw](https://github.com/openclaw/openclaw) **2026.12.15+** (see `peerDependencies` and `openclaw.compat` / `openclaw.build` in `package.json`)
 - **Node.js 22+** ([Building plugins](https://docs.openclaw.ai/plugins/building-plugins) prerequisites; also in `engines`)
 - **Nacos Server** reachable from the Gateway host (compatible with [nacos-sdk-nodejs](https://github.com/nacos-group/nacos-sdk-nodejs))
 
@@ -501,7 +501,7 @@ node scripts/publish-changed.mjs --plugin nacos
 
 | **Item**                  | **Version** |
 | ------------------------- | ----------- |
-| @partme.ai/openclaw-nacos | 2026.7.1    |
+| @partme.ai/openclaw-nacos | 2026.12.15    |
 | Recommended Node          | 22+         |
 
 ### 🔗 Links

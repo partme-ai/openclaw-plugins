@@ -1,6 +1,6 @@
 {
   "name": "@partme.ai/openclaw-bridge",
-  "version": "2026.11.16",
+  "version": "2026.12.15",
   "type": "module",
   "description": "OpenClaw 2026.11.3 IM context and MQ observation bridge using official hooks and outbound adapters",
   "license": "MIT",
@@ -59,8 +59,8 @@
       "minHostVersion": ">=2026.11.3"
     },
     "build": {
-      "openclawVersion": "2026.11.3",
-      "pluginSdkVersion": "2026.11.3"
+      "openclawVersion": "2026.12.11",
+      "pluginSdkVersion": "2026.12.11"
     },
     "compat": {
       "pluginApi": ">=2026.11.3",
@@ -71,6 +71,8 @@
     "openclaw": ">=2026.11.3"
   },
   "devDependencies": {
+    "@types/node": "^22.0.0",
+    "openclaw": "2026.12.11",
     "@vitest/coverage-v8": "^4.1.6",
     "tsup": "^8.2.0",
     "typescript": "^5.7.0",
@@ -80,6 +82,6 @@
     "node": ">=24.16.0 <25 || >=26.1.0"
   },
   "dependencies": {
-    "@partme.ai/openclaw-message-sdk": "workspace:^2026.11.16"
+    "@partme.ai/openclaw-message-sdk": "workspace:^2026.12.15"
   }
 }

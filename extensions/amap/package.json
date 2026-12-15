@@ -1,6 +1,6 @@
 {
   "name": "@partme.ai/openclaw-amap",
-  "version": "2026.11.16",
+  "version": "2026.12.15",
   "type": "module",
   "description": "高德 Web 服务 API 地点搜索工具 — OpenClaw 2026.11.3",
   "license": "MIT",
@@ -51,7 +51,7 @@
   "devDependencies": {
     "@types/node": "^22.0.0",
     "@vitest/coverage-v8": "^4.1.6",
-    "openclaw": "2026.11.3",
+    "openclaw": "2026.12.11",
     "tsup": "^8.2.0",
     "typescript": "^5.7.0",
     "vitest": "^4.1.6"
@@ -65,8 +65,8 @@
       "minGatewayVersion": "2026.11.3"
     },
     "build": {
-      "openclawVersion": "2026.11.3",
-      "pluginSdkVersion": "2026.11.3"
+      "openclawVersion": "2026.12.11",
+      "pluginSdkVersion": "2026.12.11"
     },
     "install": {
       "npmSpec": "@partme.ai/openclaw-amap",

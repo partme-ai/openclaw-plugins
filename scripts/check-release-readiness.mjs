@@ -8,6 +8,7 @@ import { EXTENSION_INVENTORY, PLUGIN_REGISTRY } from "./e2e/lib/registry.mjs";
 import {
   LEGACY_PLUGIN_IDS,
   expectedPackageName,
+  manifestIdFor,
   isKebabCase,
 } from "./plugin-naming.mjs";
 import { checkRuntimePluginIds } from "./runtime-plugin-id-contract.mjs";
@@ -15,7 +16,7 @@ import { checkRuntimePluginIds } from "./runtime-plugin-id-contract.mjs";
 const ROOT = resolve(import.meta.dirname, "..");
 const EXTENSIONS = join(ROOT, "extensions");
 const TARGET_OPENCLAW_RANGE = ">=2026.11.3";
-const TARGET_RELEASE_VERSION = "2026.11.16";
+const TARGET_RELEASE_VERSION = "2026.12.15";
 const SDK_PACKAGE = "@partme.ai/openclaw-message-sdk";
 const SDK_VERSION = readMessageSdkVersion();
 const SDK_WORKSPACE_SPEC = workspaceSpecifier(SDK_VERSION);
@@ -33,6 +34,13 @@ function readJson(path) {
 
 function fail(path, message) {
   errors.push(`${path}: ${message}`);
+}
+
+const manifestIds = new Set();
+const bundled = join(ROOT, "node_modules/openclaw/dist/extensions");
+for (const dir of readdirSync(bundled)) {
+  const file = join(bundled, dir, "openclaw.plugin.json");
+  if (existsSync(file)) manifestIds.add(readJson(file)?.id);
 }
 
 const pluginDirs = readdirSync(EXTENSIONS, { withFileTypes: true })
@@ -116,8 +124,10 @@ for (const pluginDir of pluginDirs) {
   } else {
     const manifest = readJson(manifestPath);
     if (manifest) {
-      if (manifest.id !== id) {
-        fail(manifestPath, `id must match extension directory ${id}`);
+      if (manifestIds.has(manifest.id)) fail(manifestPath, `duplicate or bundled plugin id: ${manifest.id}`);
+      manifestIds.add(manifest.id);
+      if (manifest.id !== manifestIdFor(id)) {
+        fail(manifestPath, `expected manifest id ${manifestIdFor(id)}`);
       }
       if (manifest.version !== pkg.version) {
         fail(manifestPath, `version ${String(manifest.version)} must match package version ${pkg.version}`);

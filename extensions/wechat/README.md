@@ -26,10 +26,10 @@
 | 项目 | 内容 |
 |---|---|
 | npm 包 | `@partme.ai/weixin` |
-| 当前版本 | `2026.7.1` |
+| 当前版本 | `2026.12.15` |
 | 插件 ID | `wechat` |
 | Channel ID | `openclaw-weixin` |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | 源码目录 | `extensions/wechat` |
 
 ## 2. 一眼看懂
@@ -84,7 +84,7 @@
 ## 5. 快速开始
 
 ```bash
-openclaw plugins install "@partme.ai/weixin@2026.7.1"
+openclaw plugins install "@partme.ai/weixin@2026.12.15"
 ```
 
 安装后先按最小权限配置，再启动 Gateway；生产环境应在隔离配置目录中完成连通性、权限和失败恢复验证。
@@ -132,7 +132,7 @@ pnpm --filter "@partme.ai/weixin" build
 
 | 插件版本 | OpenClaw 版本 | 状态     |
 | -------- | ------------- | -------- |
-| 2026.7.1 | `>=2026.7.1`  | 当前基线 |
+| 2026.12.15 | `>=2026.12.15`  | 当前基线 |
 
 插件启动时会检查宿主版本。如果运行的 OpenClaw 版本不满足要求，插件会拒绝加载。
 
@@ -379,7 +379,7 @@ API/CDN 凭据目标默认锁定官方地址；自定义可信 HTTPS 代理需�
 
 ## 常见问题
 
-### 报错 `requires OpenClaw >=2026.7.1`
+### 报错 `requires OpenClaw >=2026.11.3`
 
 当前 OpenClaw 版本过旧。先检查版本：
 
@@ -387,7 +387,7 @@ API/CDN 凭据目标默认锁定官方地址；自定义可信 HTTPS 代理需�
 openclaw --version
 ```
 
-本版本只验证 OpenClaw 2026.7.1 及以上；请先升级宿主再启用插件。
+本版本只验证 OpenClaw 2026.12.11 及以上；请先升级宿主再启用插件。
 
 ### 通道显示 OK 但没有连接
 

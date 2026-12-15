@@ -1,6 +1,6 @@
 {
   "name": "@partme.ai/openclaw-web-mqtt",
-  "version": "2026.11.16",
+  "version": "2026.12.15",
   "description": "Enterprise-grade MQTT over WebSocket channel plugin for OpenClaw",
   "type": "module",
   "main": "dist/index.js",
@@ -48,9 +48,10 @@
   "dependencies": {
     "aedes": "^1.1.1",
     "ws": "^8.18.0",
-    "@partme.ai/openclaw-message-sdk": "workspace:^2026.11.16"
+    "@partme.ai/openclaw-message-sdk": "workspace:^2026.12.15"
   },
   "devDependencies": {
+    "openclaw": "2026.12.11",
     "@types/node": "^22.0.0",
     "@types/ws": "^8.5.0",
     "mqtt": "^5.13.2",
@@ -87,8 +88,8 @@
       "minHostVersion": ">=2026.11.3"
     },
     "build": {
-      "openclawVersion": "2026.11.3",
-      "pluginSdkVersion": "2026.11.3"
+      "openclawVersion": "2026.12.11",
+      "pluginSdkVersion": "2026.12.11"
     }
   },
   "exports": {

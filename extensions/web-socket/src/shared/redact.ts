@@ -5,7 +5,7 @@
  * 必须遮蔽凭据、移除控制字符并限制长度，避免第三方错误对象泄漏秘密或污染日志。
  */
 import type { WebsocketChannelConfig } from "../types.js";
-import { redactSensitiveText as redactOpenClawSensitiveText } from "openclaw/plugin-sdk/security-runtime";
+import { redactSensitiveText as redactOpenClawSensitiveText } from "openclaw/plugin-sdk/logging-core";
 
 export function redactWebSocketError(value: unknown, config?: WebsocketChannelConfig | null): string {
   // 插件以 ESM 发布；静态导入 peer runtime 才能保证正式 Gateway 执行官方脱敏规则。

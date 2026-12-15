@@ -5,7 +5,7 @@
  * 脱敏摘要进入 Gateway 日志与 Channel 状态，不能通过 STOMP ERROR 帧返回外部客户端。
  */
 
-import { redactSensitiveText as redactOpenClawSensitiveText } from "openclaw/plugin-sdk/security-runtime";
+import { redactSensitiveText as redactOpenClawSensitiveText } from "openclaw/plugin-sdk/logging-core";
 
 const REDACTED = "[REDACTED]";
 

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { manifestIdFor } from "./plugin-naming.mjs";
 /**
  * check-plugin-structure.mjs — OpenClaw plugin structure standard checker.
  *
@@ -944,7 +945,7 @@ function checkManifestAndPackage(pluginDir, pluginId, profile, issues, flags) {
   const manifest = readJson(manifestPath);
   // _template keeps TEMPLATE_NAME placeholders until new-plugin.mjs materializes a real id.
   // Real extensions use the directory id as canonical manifest id; Channel id is a separate layer.
-  const expectedManifestId = pluginId;
+  const expectedManifestId = manifestIdFor(pluginId);
   if (
     isChannelProfile(profile) &&
     pluginId !== BASE_TEMPLATE_ID &&

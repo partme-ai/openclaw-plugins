@@ -1,6 +1,6 @@
 {
   "name": "@partme.ai/openclaw-gotify",
-  "version": "2026.11.16",
+  "version": "2026.12.15",
   "description": "OpenClaw Gotify channel plugin — REST delivery, WebSocket stream inbound, bootstrap helpers, and config validation",
   "type": "module",
   "main": "dist/index.js",
@@ -53,11 +53,12 @@
     "directory": "extensions/gotify"
   },
   "dependencies": {
-    "@partme.ai/openclaw-message-sdk": "workspace:^2026.11.16",
+    "@partme.ai/openclaw-message-sdk": "workspace:^2026.12.15",
     "ws": "^8.20.1",
     "zod": "^4.3.6"
   },
   "devDependencies": {
+    "openclaw": "2026.12.11",
     "@eslint/js": "^9.16.0",
     "@types/node": "^22.10.1",
     "@types/ws": "^8.5.14",
@@ -88,8 +89,8 @@
     ],
     "setupEntry": "./dist/setup-entry.js",
     "build": {
-      "openclawVersion": "2026.11.3",
-      "pluginSdkVersion": "2026.11.3"
+      "openclawVersion": "2026.12.11",
+      "pluginSdkVersion": "2026.12.11"
     },
     "compat": {
       "pluginApi": ">=2026.11.3",

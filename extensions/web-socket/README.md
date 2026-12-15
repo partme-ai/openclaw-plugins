@@ -14,10 +14,10 @@ Provides a lightweight embedded WebSocket message endpoint. Component type: **Na
 | Item | Value |
 |---|---|
 | npm package | `@partme.ai/openclaw-web-socket` |
-| Version | `2026.7.1` |
+| Version | `2026.12.15` |
 | Plugin ID | `web-socket` |
 | Channel ID | `web-socket` |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | Source | `extensions/web-socket` |
 
 ## 2. At a glance
@@ -72,7 +72,7 @@ Failure path: Any failed stage: record a diagnosable error, then retry, reject, 
 ## 5. Quick start
 
 ```bash
-openclaw plugins install "@partme.ai/openclaw-web-socket@2026.7.1"
+openclaw plugins install "@partme.ai/openclaw-web-socket@2026.12.15"
 ```
 
 Start with least-privilege configuration, then launch the Gateway. Validate connectivity, authorization, and recovery in an isolated profile before production use.
@@ -112,7 +112,7 @@ The original configuration tables, protocol details, examples, and troubleshooti
 <!-- README_STANDARD_END -->
 
 
-Production WebSocket channel for OpenClaw 2026.7.1+. It uses [`ws`](https://github.com/websockets/ws) as **client** and/or **server** and includes routing, session mapping, authentication, WSS, heartbeat, bounded queues, and backpressure.
+Production WebSocket channel for OpenClaw 2026.12.11+. It uses [`ws`](https://github.com/websockets/ws) as **client** and/or **server** and includes routing, session mapping, authentication, WSS, heartbeat, bounded queues, and backpressure.
 
 > For the detailed architecture, message sequence, routing flowcharts, and Chinese operational guide, see [README.zh-CN.md](./README.zh-CN.md).
 

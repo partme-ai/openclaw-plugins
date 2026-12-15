@@ -4,7 +4,7 @@
 
 **OpenClaw 插件：Nacos 配置中心合并与 Gateway / Hooks 命名注册**
 
-![npm](https://img.shields.io/badge/npm-2026.7.1-blue)
+![npm](https://img.shields.io/badge/npm-2026.12.15-blue)
 ![Node](https://img.shields.io/badge/Node.js-22+-green)
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Nacos](https://img.shields.io/badge/Nacos-SDK-orange)
@@ -25,10 +25,10 @@
 | 项目 | 内容 |
 |---|---|
 | npm 包 | `@partme.ai/openclaw-nacos` |
-| 当前版本 | `2026.7.1` |
+| 当前版本 | `2026.12.15` |
 | 插件 ID | `nacos` |
 | Channel ID | — |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | 源码目录 | `extensions/nacos` |
 
 ## 2. 一眼看懂
@@ -83,7 +83,7 @@ OpenClaw 配置与节点视图
 ## 5. 快速开始
 
 ```bash
-openclaw plugins install "@partme.ai/openclaw-nacos@2026.7.1"
+openclaw plugins install "@partme.ai/openclaw-nacos@2026.12.15"
 ```
 
 安装后先按最小权限配置，再启动 Gateway；生产环境应在隔离配置目录中完成连通性、权限和失败恢复验证。
@@ -179,7 +179,7 @@ pnpm --filter "@partme.ai/openclaw-nacos" build
 | **开关**                          | **说明**                                                                                                                       |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | `enabled: false`                  | 禁用整个插件                                                                                                                   |
-| `startupFailurePolicy: "fail"`    | 默认；组件启动失败时拒绝该 Service 启动并暴露健康错误。OpenClaw 2026.7.1 会隔离单个插件 Service 失败，不等同于终止整个 Gateway |
+| `startupFailurePolicy: "fail"`    | 默认；组件启动失败时拒绝该 Service 启动并暴露健康错误。OpenClaw 2026.12.11 会隔离单个插件 Service 失败，不等同于终止整个 Gateway |
 | `startupFailurePolicy: "degrade"` | 记录健康降级并允许该插件的其他独立组件继续启动                                                                                 |
 | `naming.enabled: false`           | 仅跳过命名注册，配置中心仍可使用                                                                                               |
 | `configCenter.enabled: true`      | 启用配置拉取、合并、订阅与写盘                                                                                                 |
@@ -295,7 +295,7 @@ sequenceDiagram
 
 ## 前置要求
 
-- 已安装 [OpenClaw](https://github.com/openclaw/openclaw)（**2026.7.1+**，见 `package.json` 中 `peerDependencies` 与 `openclaw.compat` / `openclaw.build`）
+- 已安装 [OpenClaw](https://github.com/openclaw/openclaw)（**2026.12.15+**，见 `package.json` 中 `peerDependencies` 与 `openclaw.compat` / `openclaw.build`）
 - **Node.js 22+**（与官方 [Building plugins](https://docs.openclaw.ai/plugins/building-plugins) 前置要求一致；`engines` 亦声明 `>=22`）
 - Gateway 所在机器能访问 **Nacos Server**（与 [nacos-sdk-nodejs](https://github.com/nacos-group/nacos-sdk-nodejs) 兼容的版本）
 
@@ -521,7 +521,7 @@ openclaw-nacos/
 
 | **项目**                  | **版本** |
 | ------------------------- | -------- |
-| @partme.ai/openclaw-nacos | 2026.7.1 |
+| @partme.ai/openclaw-nacos | 2026.12.15 |
 | 推荐 Node                 | 22+      |
 
 ## 🔗 相关链接

@@ -7,6 +7,8 @@
 
 [简体中文](./README.md)
 
+> 2026.12.15 起插件 ID 为 `partme-knowledge`。旧版 `knowledge` 与宿主内置插件同名。确认旧配置属于 PartMe 后，在仓库根目录运行 `node scripts/migrate-plugin-config-ids.mjs --config /path/to/openclaw.json --partme-knowledge`，核对预览后加 `--write` 备份并迁移。保留原 dbPath。
+
 ## 1. 组件定位
 
 提供受限写入、检索、重排与自动上下文注入。组件类型：**RAG / 知识能力**。
@@ -14,10 +16,10 @@
 | 项目 | 内容 |
 |---|---|
 | npm 包 | `@partme.ai/openclaw-knowledge` |
-| 当前版本 | `2026.7.1` |
-| 插件 ID | `knowledge` |
+| 当前版本 | `2026.12.15` |
+| 插件 ID | `partme-knowledge` |
 | Channel ID | — |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | 源码目录 | `extensions/knowledge` |
 
 ## 2. 一眼看懂
@@ -72,7 +74,7 @@
 ## 5. 快速开始
 
 ```bash
-openclaw plugins install "@partme.ai/openclaw-knowledge@2026.7.1"
+openclaw plugins install "@partme.ai/openclaw-knowledge@2026.12.15"
 ```
 
 安装后先按最小权限配置，再启动 Gateway；生产环境应在隔离配置目录中完成连通性、权限和失败恢复验证。
@@ -81,7 +83,7 @@ openclaw plugins install "@partme.ai/openclaw-knowledge@2026.7.1"
 
 | 配置层 | 路径 |
 |---|---|
-| 插件配置 | `plugins.entries.knowledge.config` |
+| 插件配置 | `plugins.entries.partme-knowledge.config` |
 | Channel 配置 | 不适用 |
 | 配置 Schema | `extensions/knowledge/openclaw.plugin.json` |
 
@@ -112,7 +114,7 @@ pnpm --filter "@partme.ai/openclaw-knowledge" build
 <!-- README_STANDARD_END -->
 
 
-`@partme.ai/openclaw-knowledge` 是适配 OpenClaw `2026.7.1` 的本地 RAG 插件。它既通过
+`@partme.ai/openclaw-knowledge` 是适配 OpenClaw `2026.12.15` 的本地 RAG 插件。它既通过
 `before_prompt_build` 自动召回相关知识，也向 Agent 提供 `knowledge_add`、
 `knowledge_query`、`knowledge_update`、`knowledge_delete` 四个受控工具。
 
@@ -158,7 +160,7 @@ flowchart LR
 ```
 
 同一 `sourceId` 的更新使用存储层原子替换；Embedding 或写入失败时保留旧文档。OpenClaw
-2026.7.1 的 Prompt Hook 不提供 `accountId`，因此默认 namespace 由 Hook 与 Tool 都具备的
+2026.12.15 的 Prompt Hook 不提供 `accountId`，因此默认 namespace 由 Hook 与 Tool 都具备的
 稳定 `sessionKey` 做 SHA-256 摘要后派生；原始会话键不会写入路径或表名。非 owner 不能
 查询或修改其它 namespace。
 
@@ -214,7 +216,7 @@ flowchart LR
 ## 安装
 
 ```bash
-openclaw plugins install @partme.ai/openclaw-knowledge@2026.7.1
+openclaw plugins install @partme.ai/openclaw-knowledge@2026.12.15
 openclaw plugins inspect knowledge
 openclaw doctor
 ```
@@ -225,7 +227,7 @@ openclaw doctor
 {
   "plugins": {
     "entries": {
-      "knowledge": {
+      "partme-knowledge": {
         "enabled": true,
         "config": {
           "enabled": true,
@@ -289,7 +291,7 @@ OpenAI-compatible 模式默认读取 `OPENAI_API_KEY`、`OPENAI_BASE_URL` 和
 - ZVec 配置 `dbPath` 后为每个 namespace 派生独立 JSON 文件，并在关闭时原子刷新；
 - 更换 Embedding 模型或 dimensions 后必须从可信源重新索引；
 - 早期仅清洗 namespace 的表不会自动迁移，避免把潜在碰撞数据复制到错误租户；
-- 2026.7.1 会话摘要 namespace 不会自动读取旧 `accountId:mode` 数据；应从可信源重新索引，
+- 2026.12.15 会话摘要 namespace 不会自动读取旧 `accountId:mode` 数据；应从可信源重新索引，
   不做可能跨租户复制的自动迁移；
 - `requestTimeoutMs`、`maxRetries`、`maxBatchSize` 分别控制超时、瞬时错误重试和批量规模。
 

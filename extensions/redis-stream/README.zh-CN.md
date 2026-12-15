@@ -25,10 +25,10 @@
 | 项目 | 内容 |
 |---|---|
 | npm 包 | `@partme.ai/openclaw-redis-stream` |
-| 当前版本 | `2026.7.1` |
+| 当前版本 | `2026.12.15` |
 | 插件 ID | `redis-stream` |
 | Channel ID | `redis-stream` |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | 源码目录 | `extensions/redis-stream` |
 
 ## 2. 一眼看懂
@@ -83,7 +83,7 @@ Redis 消息与消费游标
 ## 5. 快速开始
 
 ```bash
-openclaw plugins install "@partme.ai/openclaw-redis-stream@2026.7.1"
+openclaw plugins install "@partme.ai/openclaw-redis-stream@2026.12.15"
 ```
 
 安装后先按最小权限配置，再启动 Gateway；生产环境应在隔离配置目录中完成连通性、权限和失败恢复验证。
@@ -292,7 +292,7 @@ flowchart TD
 
 - Node.js >= 22
 - Redis >= 7.0（需 Pub/Sub 支持）
-- OpenClaw Gateway >= 2026.7.1
+- OpenClaw Gateway >= 2026.11.3
 
 ### 安装
 
@@ -304,7 +304,7 @@ openclaw plugins install clawhub:@partme.ai/openclaw-redis-stream
 openclaw plugins install npm:@partme.ai/openclaw-redis-stream
 ```
 
-最低依赖：`@partme.ai/openclaw-message-sdk >= 2026.7.1`。
+最低依赖：`@partme.ai/openclaw-message-sdk >= 2026.12.15`。
 
 ### message-sdk 复用
 

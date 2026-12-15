@@ -14,10 +14,10 @@
 | 项目 | 内容 |
 |---|---|
 | npm 包 | `@partme.ai/openclaw-tracing` |
-| 当前版本 | `2026.7.1` |
+| 当前版本 | `2026.12.15` |
 | 插件 ID | `tracing` |
 | Channel ID | — |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | 源码目录 | `extensions/tracing` |
 
 ## 2. 一眼看懂
@@ -72,7 +72,7 @@
 ## 5. 快速开始
 
 ```bash
-openclaw plugins install "@partme.ai/openclaw-tracing@2026.7.1"
+openclaw plugins install "@partme.ai/openclaw-tracing@2026.12.15"
 ```
 
 安装后先按最小权限配置，再启动 Gateway；生产环境应在隔离配置目录中完成连通性、权限和失败恢复验证。
@@ -112,7 +112,7 @@ pnpm --filter "@partme.ai/openclaw-tracing" build
 <!-- README_STANDARD_END -->
 
 
-面向 OpenClaw 2026.7.1 的生产型消息与工具调用追踪插件。
+面向 OpenClaw 2026.12.11 的生产型消息与工具调用追踪插件。
 
 [简体中文](./README.zh-CN.md) | [English](./README.md)
 
@@ -177,7 +177,7 @@ flowchart LR
 openclaw plugins install @partme.ai/openclaw-tracing
 ```
 
-清单 ID 是 `tracing`，插件参数路径为 `plugins.entries.tracing.config`。OpenClaw 2026.7.1
+清单 ID 是 `tracing`，插件参数路径为 `plugins.entries.tracing.config`。OpenClaw 2026.12.11
 还要求设置 `plugins.entries.tracing.hooks.allowConversationAccess=true`，使受保护的
 `agent_end` 兜底 Hook 能为自定义 Channel dispatcher 正确关闭 trace：
 
@@ -283,7 +283,7 @@ Gateway runtime 本实例后端的健康情况；隔离 Hook runtime 仍需看�
 - File/OTLP 缓冲位于进程内，不是持久 Outbox，也不提供 exactly-once。进程崩溃可能
   丢失尚未刷出的 span，OTLP 请求超时也可能产生结果未知窗口。
 - `captureMessageBody` 默认关闭；开启前必须完成数据分级、访问控制和保留期评审。
-- Span 写入 TraceStore 前统一执行安全处理：ESM 包静态导入 OpenClaw 2026.7.1
+- Span 写入 TraceStore 前统一执行安全处理：ESM 包静态导入 OpenClaw 2026.12.11
   `security-runtime`，Bearer、Basic、Bot、`sk-*`、key/token/password 等凭据使用 SDK 与插件
   规则联合脱敏；Span 名称与属性都清理控制字符且字符串最多 500 字符；session/run/message/tool-call 标识替换为
   Gateway 单次生命周期内稳定、跨重启不可关联的 HMAC 令牌。状态查询、Log、File 与 OTLP 因而
@@ -339,4 +339,4 @@ pnpm build
 npm pack --dry-run
 ```
 
-包与清单版本均为 `2026.7.1`，并要求 OpenClaw `>=2026.7.1`、Node.js `>=22`。
+包与清单版本均为 `2026.12.15`，并要求 OpenClaw `>=2026.11.3`、Node.js `>=22`。

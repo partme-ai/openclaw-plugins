@@ -16,10 +16,10 @@ Provides shared primitives for Wire and Transcript channels. Component type: **S
 | Item | Value |
 |---|---|
 | npm package | `@partme.ai/openclaw-message-sdk` |
-| Version | `2026.7.1` |
+| Version | `2026.12.15` |
 | Plugin ID | `message-sdk` |
 | Channel ID | — |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | Source | `extensions/message-sdk` |
 
 ## 2. At a glance
@@ -74,7 +74,7 @@ Failure path: Any failed stage: record a diagnosable error, then retry, reject, 
 ## 5. Quick start
 
 ```bash
-npm install "@partme.ai/openclaw-message-sdk@2026.7.1"
+npm install "@partme.ai/openclaw-message-sdk@2026.12.15"
 ```
 
 Start with least-privilege configuration, then launch the Gateway. Validate connectivity, authorization, and recovery in an isolated profile before production use.
@@ -134,7 +134,7 @@ The original configuration tables, protocol details, examples, and troubleshooti
 - **File Utilities** — MIME/extension mapping, file categorization
 - **AI Capability Modules** — ASR speech recognition, OCR text recognition, TTS speech synthesis (optional imports)
 
-The SDK has one direct runtime dependency, `undici`. As the shared runtime library for OpenClaw plugins, it requires the `openclaw >= 2026.7.1` peer; only `prom-client` is optional. Device-side and polyglot integrations should use the repository-level `sdk/typescript` package instead of treating this plugin runtime package as OpenClaw-independent. TypeScript consumers receive compiled declarations and a required Node type peer.
+The SDK has one direct runtime dependency, `undici`. As the shared runtime library for OpenClaw plugins, it requires the `openclaw >= 2026.11.3` peer; only `prom-client` is optional. Device-side and polyglot integrations should use the repository-level `sdk/typescript` package instead of treating this plugin runtime package as OpenClaw-independent. TypeScript consumers receive compiled declarations and a required Node type peer.
 
 ### Core Design Principles
 
@@ -174,7 +174,7 @@ The character diagram provides a fast ownership view; the Mermaid diagram below 
 │ reply → serialize / media guard → deliver      │
 └──────────────────────┬──────────────────────────┘
                        ▼
-              OpenClaw 2026.7.1 Agent
+              OpenClaw 2026.12.11 Agent
 
 Boundary: no Broker durability, cross-process exactly-once, or credential lifecycle
 ```
@@ -195,7 +195,7 @@ flowchart LR
        │
        ├─ verify:package ───→ every JS/DTS target exists and imports
        ├─ verify:consumers ─→ 82 production files / 15 subpaths / 138 symbols
-       ├─ verify:openclaw ──→ OpenClaw >= 2026.7.1 + 5 Hook Runtime symbols
+       ├─ verify:openclaw ──→ OpenClaw >= 2026.11.3 + 5 Hook Runtime symbols
        └─ benchmark ────────→ envelope and queue order-of-magnitude guard
                                │
                                ▼

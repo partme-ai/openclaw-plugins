@@ -1,7 +1,7 @@
 {
   "id": "memory",
   "name": "Memory",
-  "version": "2026.11.16",
+  "version": "2026.12.15",
   "description": "本地分层长期记忆，支持物理会话隔离、保留策略和可选静态加密",
   "kind": "memory",
   "configSchema": {
@@ -26,6 +26,7 @@
     }
   },
   "contracts": {
+    "conversationAccess": ["read"],
     "tools": ["memory_search"]
   }
 }

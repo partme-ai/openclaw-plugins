@@ -64,7 +64,7 @@ OpenClaw Gateway 以 AI Agent 为枢纽。本仓库将 **IM 渠道**、**消息�
 
 > OpenClaw 的全局消息与回复 Hook 对**所有**渠道触发。非渠道插件可在宿主权限策略允许的范围内观察消息流。
 
-**router** 与 **bridge** 位于渠道插件外部，监听 OpenClaw 2026.7.1 的消息与回复 Hook，实现跨渠道路由、审计转发与上下文注入，无需 fork wecom、mqtt 或任何上游渠道。
+**router** 与 **bridge** 位于渠道插件外部，监听 OpenClaw 2026.12.11 的消息与回复 Hook，实现跨渠道路由、审计转发与上下文注入，无需 fork wecom、mqtt 或任何上游渠道。
 
 #### **message-sdk 双路径（Wire vs Transcript）**
 
@@ -496,13 +496,21 @@ node scripts/publish-changed.mjs --plugin wecom --tag next   # 预发布
 
 ---
 
+## 从 2026.11 升级到 2026.12.15
+
+- 只有旧的 `knowledge` 配置属于 PartMe 时，才使用 `node scripts/migrate-plugin-config-ids.mjs --config /path/to/openclaw.json --partme-knowledge` 预览。核对后附加 `--write` 备份并迁移。npm 包名和数据库路径保持不变，插件 ID 改为 `partme-knowledge`。官方插件继续使用 `knowledge`。
+- `partme-knowledge`、`memory`、`openmem`、`bridge`、`wecom-kf`、`tracing` 声明会话读取能力。管理员按需审核授权。旧宿主在对应插件的 `hooks.allowConversationAccess` 显式授权。禁止修改提示词的策略仍然生效。
+- 企业微信及客服默认仅开放状态目录中的 `media` 子目录。如需读取其他本地附件，请把具体业务目录加入渠道的 `mediaLocalRoots`，避免开放整个状态目录。
+- 企业微信 Agent 使用宿主入站队列保存带 MsgId 的可分发消息，入队失败时返回 HTTP 503。重启时由宿主恢复待处理消息。外部发送与队列完成之间仍存在重复投递窗口。没有 MsgId 的事件沿用原逻辑。
+
 ## 📦 版本信息
 
 | 项 | 当前 |
 |----|------|
+| 开发与验证宿主 | 2026.12.11 |
 | OpenClaw peer 依赖 | >= 2026.11.3 |
-| message-sdk | 2026.11.16 |
-| 28 个 npm 模块 | 2026.11.16 |
+| message-sdk | 2026.12.15 |
+| 28 个 npm 模块 | 2026.12.15 |
 | 版本策略 | `YYYY.M.D`（活跃）· semver（稳定）· 预发布 `--tag next` |
 
 npm 已发布版本：[@partme.ai on npm](https://www.npmjs.com/search?q=%40partme.ai)。

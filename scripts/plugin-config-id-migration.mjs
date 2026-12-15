@@ -1,4 +1,4 @@
-import { LEGACY_PLUGIN_IDS } from "./plugin-naming.mjs";
+import { LEGACY_PLUGIN_IDS, manifestIdFor } from "./plugin-naming.mjs";
 
 function replaceIds(values, canonicalByLegacy, path, changes) {
   if (!Array.isArray(values)) return values;
@@ -17,15 +17,16 @@ function replaceIds(values, canonicalByLegacy, path, changes) {
  * 同时迁移 plugins.entries、plugins.allow 和 plugins.deny。新旧 entries 同时存在时
  * 拒绝猜测合并优先级，要求管理员先处理冲突。
  */
-export function migratePluginConfigIds(config, mappings = LEGACY_PLUGIN_IDS) {
+export function migratePluginConfigIds(config, mappings = LEGACY_PLUGIN_IDS, { partmeKnowledge = false } = {}) {
   const next = structuredClone(config);
   const changes = [];
   const conflicts = [];
   const canonicalByLegacy = new Map();
   for (const [canonicalId, legacyIds] of Object.entries(mappings)) {
-    for (const legacyId of legacyIds) canonicalByLegacy.set(legacyId, canonicalId);
+    for (const legacyId of legacyIds) canonicalByLegacy.set(legacyId, manifestIdFor(canonicalId));
   }
 
+  if (partmeKnowledge) canonicalByLegacy.set("knowledge", manifestIdFor("knowledge"));
   const plugins = next?.plugins;
   if (!plugins || typeof plugins !== "object" || Array.isArray(plugins)) {
     return { config: next, changes, conflicts };

@@ -1,6 +1,6 @@
 {
   "name": "@partme.ai/openclaw-redis-stream",
-  "version": "2026.11.16",
+  "version": "2026.12.15",
   "description": "Redis Pub/Sub channel + Stream consumer group integration for OpenClaw.",
   "type": "module",
   "main": "dist/index.js",
@@ -36,9 +36,10 @@
   "dependencies": {
     "redis": "^5.12.1",
     "zod": "^3.24.1",
-    "@partme.ai/openclaw-message-sdk": "workspace:^2026.11.16"
+    "@partme.ai/openclaw-message-sdk": "workspace:^2026.12.15"
   },
   "devDependencies": {
+    "openclaw": "2026.12.11",
     "@eslint/js": "^10.0.1",
     "@types/node": "^22.0.0",
     "eslint": "^10.4.0",
@@ -72,8 +73,8 @@
       "minHostVersion": ">=2026.11.3"
     },
     "build": {
-      "openclawVersion": "2026.11.3",
-      "pluginSdkVersion": "2026.11.3"
+      "openclawVersion": "2026.12.11",
+      "pluginSdkVersion": "2026.12.11"
     },
     "compat": {
       "pluginApi": ">=2026.11.3",

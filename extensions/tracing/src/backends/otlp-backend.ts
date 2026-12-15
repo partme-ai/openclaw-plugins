@@ -200,11 +200,11 @@ export class OtlpBackend implements TracingBackend {
         resource: {
           attributes: [
             { key: "service.name", value: { stringValue: "openclaw-gateway" } },
-            { key: "service.version", value: { stringValue: "2026.11.16" } },
+            { key: "service.version", value: { stringValue: "2026.12.15" } },
           ],
         },
         scopeSpans: [{
-          scope: { name: "@partme.ai/openclaw-tracing", version: "2026.11.16" },
+          scope: { name: "@partme.ai/openclaw-tracing", version: "2026.12.15" },
           spans: spans.map((span) => this.toOtlpSpan(span)),
         }],
       }],

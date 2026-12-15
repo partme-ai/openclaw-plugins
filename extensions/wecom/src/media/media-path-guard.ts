@@ -4,7 +4,7 @@
  * 本地媒体 Path Guard — 企微出站/私信读取本机文件时的安全边界。
  *
  * **职责**：
- * - 汇总 `mediaLocalRoots` 白名单（默认根 + stateDir + 用户自定义）
+ * - 汇总 `mediaLocalRoots` 白名单（默认媒体根 + 用户自定义）
  * - 校验本地路径是否落在白名单根目录下（防目录穿越）
  * - 通过 message-sdk `getPathGuard` 安全读取文件（大小限制 + root 约束）
  *
@@ -14,7 +14,7 @@
  * - 被 Webhook `monitor.ts`、`agent-dm.ts` 及 WS `ws-reply-pipeline.ts` 共用
  *
  * **关键流程**：
- * 1. `getExtendedMediaLocalRoots` → 合并默认 + state + 配置根
+ * 1. `getExtendedMediaLocalRoots` → 合并默认媒体 + 配置根
  * 2. `resolveAllowedRootForLocalPath` → 路径归属校验
  * 3. `readGuardedLocalMediaFile` → Path Guard 读 Buffer
  *
@@ -84,7 +84,7 @@ export type GuardedLocalMediaReadResult =
   | { ok: false; rejectReason: string; error: string };
 
 /**
- * 在 `getDefaultMediaLocalRoots()` 基础上扩展 stateDir 与用户自定义 `mediaLocalRoots`。
+ * 在 `getDefaultMediaLocalRoots()` 基础上扩展用户自定义 `mediaLocalRoots`。
  *
  * WHY：Agent 保存的 inbound 媒体与 OpenClaw state 目录可能不在 SDK 默认根下，
  * 必须显式加入白名单，否则 Bot/Agent 私信无法读取刚落盘的文件。
@@ -102,10 +102,6 @@ export async function getExtendedMediaLocalRoots(config?: WeComConfig): Promise<
   const defaults = await getDefaultMediaLocalRoots();
   const roots: string[] = [...defaults];
 
-  const resolvedStateDir = await resolvePathCached(stateDir);
-  if (!roots.includes(resolvedStateDir)) {
-    roots.push(resolvedStateDir);
-  }
   if (config?.mediaLocalRoots) {
     for (const r of config.mediaLocalRoots) {
       const expanded = r.replace(/^~(?=\/|$)/, os.homedir());

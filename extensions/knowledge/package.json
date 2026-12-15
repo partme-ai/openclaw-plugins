@@ -1,6 +1,6 @@
 {
   "name": "@partme.ai/openclaw-knowledge",
-  "version": "2026.11.16",
+  "version": "2026.12.15",
   "description": "OpenClaw knowledge RAG plugin with bounded retrieval, isolated local storage, and owner-gated ingestion",
   "type": "module",
   "main": "./dist/index.js",
@@ -37,7 +37,7 @@
   "dependencies": {
     "ollama": "^0.6.3",
     "tiktoken": "^1.0.0",
-    "@partme.ai/openclaw-message-sdk": "workspace:^2026.11.16"
+    "@partme.ai/openclaw-message-sdk": "workspace:^2026.12.15"
   },
   "peerDependencies": {
     "openclaw": ">=2026.11.3"
@@ -45,7 +45,7 @@
   "devDependencies": {
     "@types/node": "^25.2.0",
     "@vitest/coverage-v8": "^4.1.6",
-    "openclaw": "2026.11.3",
+    "openclaw": "2026.12.11",
     "tsup": "^8.4.0",
     "typescript": "^5.9.3",
     "vitest": "^4.1.6"
@@ -73,8 +73,8 @@
       "minGatewayVersion": "2026.11.3"
     },
     "build": {
-      "openclawVersion": "2026.11.3",
-      "pluginSdkVersion": "2026.11.3"
+      "openclawVersion": "2026.12.11",
+      "pluginSdkVersion": "2026.12.11"
     },
     "install": {
       "npmSpec": "@partme.ai/openclaw-knowledge",

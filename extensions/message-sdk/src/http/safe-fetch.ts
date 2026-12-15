@@ -13,7 +13,7 @@ import { importOpenClawPluginSdk } from "../openclaw/loader.js";
 /**
  * 安全 fetch 选项 / Safe fetch options extending `RequestInit`.
  *
- * @property maxBytes - 响应体最大字节（委托 SDK 时生效）
+ * @property maxBytes - 响应体最大字节（流式读取时检查）
  * @property timeoutMs - 请求超时毫秒（本地降级时使用 `AbortSignal.timeout`）
  */
 export type SafeFetchOptions = RequestInit & {
@@ -70,21 +70,65 @@ export async function safeFetch(input: string | URL, init?: SafeFetchOptions): P
     throw new Error(`safeFetch: blocked URL ${url}`);
   }
 
-  const sdk = await importOpenClawPluginSdk<{
-    fetchWithSsrFGuard?: (u: string | URL, i?: RequestInit) => Promise<Response>;
-  }>("ssrf-runtime");
-
-  if (typeof sdk?.fetchWithSsrFGuard === "function") {
-    return sdk.fetchWithSsrFGuard(input, init);
+  const { maxBytes, timeoutMs, signal, ...request } = init ?? {};
+  if (maxBytes !== undefined && (!Number.isSafeInteger(maxBytes) || maxBytes < 0)) {
+    throw new RangeError("Invalid maxBytes");
+  }
+  const sdk = await importOpenClawPluginSdk<typeof import("openclaw/plugin-sdk/ssrf-runtime")>("ssrf-runtime");
+  if (sdk?.fetchWithSsrFGuard) {
+    const guarded = await sdk.fetchWithSsrFGuard({ url, init: request, timeoutMs, signal: signal ?? undefined });
+    return boundedResponse(guarded.response, maxBytes, guarded.release);
   }
 
-  // 降级：本地 fetch + 可选超时
-  const timeoutMs = init?.timeoutMs;
-  let signal = init?.signal;
-  if (timeoutMs && timeoutMs > 0) {
-    const timeoutSignal = AbortSignal.timeout(timeoutMs);
-    signal = signal ? AbortSignal.any([signal, timeoutSignal]) : timeoutSignal;
-  }
+  const timeout = timeoutMs && timeoutMs > 0 ? AbortSignal.timeout(timeoutMs) : undefined;
+  const response = await fetch(input, {
+    ...request,
+    signal: signal && timeout ? AbortSignal.any([signal, timeout]) : signal ?? timeout,
+  });
+  return maxBytes === undefined ? response : boundedResponse(response, maxBytes);
+}
 
-  return fetch(input, { ...init, signal });
+/** 读取结束、取消和异常都须释放宿主连接，不能在交付响应时提前关闭。 */
+async function boundedResponse(response: Response, limit?: number, release?: () => Promise<void>) {
+  if (!response.body) {
+    await release?.();
+    return response;
+  }
+  const reader = response.body.getReader();
+  let size = 0;
+  let finished = false;
+  async function finish() {
+    if (finished) return;
+    finished = true;
+    await release?.();
+  }
+  const body = new ReadableStream<Uint8Array>({
+    async pull(controller) {
+      try {
+        const { done, value } = await reader.read();
+        if (done) {
+          await finish();
+          controller.close();
+          return;
+        }
+        size += value.byteLength;
+        if (limit !== undefined && size > limit) {
+          await reader.cancel();
+          throw new RangeError("Response exceeds maxBytes");
+        }
+        controller.enqueue(value);
+      } catch (error) {
+        await finish();
+        controller.error(error);
+      }
+    },
+    async cancel(reason) {
+      try { await reader.cancel(reason); } finally { await finish(); }
+    },
+  });
+  const result = new Response(body, response);
+  for (const key of ["url", "redirected", "type"] as const) {
+    Object.defineProperty(result, key, { value: response[key] });
+  }
+  return result;
 }
