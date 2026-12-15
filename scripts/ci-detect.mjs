@@ -11,9 +11,9 @@
  *   node scripts/ci-detect.mjs            # human-readable
  */
 
-import { execSync } from "child_process";
-import { readdirSync, existsSync } from "fs";
-import { resolve, relative, dirname } from "path";
+import { execFileSync } from "child_process";
+import { readdirSync } from "fs";
+import { resolve } from "path";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const EXTENSIONS_DIR = resolve(ROOT, "extensions");
@@ -27,8 +27,8 @@ function getPluginDirs() {
 
 function getChangedFiles(base = "origin/main") {
   try {
-    const output = execSync(
-      `git diff --name-only ${base}...HEAD`,
+    const output = execFileSync(
+      "git", ["diff", "--name-only", "--end-of-options", `${base}...HEAD`, "--"],
       { cwd: ROOT, encoding: "utf8" }
     ).trim();
     return output ? output.split("\n") : [];
@@ -39,12 +39,13 @@ function getChangedFiles(base = "origin/main") {
 }
 
 function resolvePluginFromPath(filePath) {
+  if (filePath.startsWith("extensions/message-sdk/") || filePath.startsWith("test-utils/")) return "__ALL__";
   if (filePath.startsWith("extensions/")) {
     const parts = filePath.split("/");
     if (parts.length >= 2) return parts[1];
   }
   // Root config changes affect all plugins
-  if (["package.json", "pnpm-workspace.yaml", "tsconfig.base.json"].includes(filePath)) {
+  if (["pnpm-lock.yaml", "package.json", "pnpm-workspace.yaml", "tsconfig.base.json"].includes(filePath)) {
     return "__ALL__";
   }
   return null;
@@ -66,7 +67,7 @@ function detectChangedPlugins(base) {
       allPlugins = true;
       break;
     }
-    if (plugin && existsSync(resolve(EXTENSIONS_DIR, plugin))) {
+    if (plugin && getPluginDirs().includes(plugin)) {
       affected.add(plugin);
     }
   }

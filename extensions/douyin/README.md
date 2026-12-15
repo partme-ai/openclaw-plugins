@@ -14,10 +14,10 @@ Connects Douyin messaging and allowlisted operation capabilities. Component type
 | Item | Value |
 |---|---|
 | npm package | `@partme.ai/openclaw-douyin` |
-| Version | `2026.7.1` |
+| Version | `2026.12.15` |
 | Plugin ID | `douyin` |
 | Channel ID | `douyin` |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | Source | `extensions/douyin` |
 
 ## 2. At a glance
@@ -72,7 +72,7 @@ Failure path: Any failed stage: record a diagnosable error, then retry, reject, 
 ## 5. Quick start
 
 ```bash
-openclaw plugins install "@partme.ai/openclaw-douyin@2026.7.1"
+openclaw plugins install "@partme.ai/openclaw-douyin@2026.12.15"
 ```
 
 Start with least-privilege configuration, then launch the Gateway. Validate connectivity, authorization, and recovery in an isolated profile before production use.

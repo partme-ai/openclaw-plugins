@@ -13,6 +13,11 @@ export function checkPackedSdkImports(filename, source, hostExports) {
        (ts.isIdentifier(node.expression) && node.expression.text === "require"))) {
       specifier = node.arguments[0];
     }
+    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) &&
+        /^importOpenClawPluginSdk\d*$/.test(node.expression.text) &&
+        node.arguments.length && ts.isStringLiteralLike(node.arguments[0])) {
+      specifier = ts.factory.createStringLiteral(`openclaw/plugin-sdk/${node.arguments[0].text}`);
+    }
     if (specifier && ts.isStringLiteralLike(specifier) && specifier.text.startsWith("openclaw/plugin-sdk/")) {
       const entry = hostExports[specifier.text.replace(/^openclaw\//u, "./")];
       if (!entry?.types || !entry.default) missing.add(specifier.text);

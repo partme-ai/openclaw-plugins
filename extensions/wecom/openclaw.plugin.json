@@ -1,6 +1,6 @@
 {
   "id": "wecom",
-  "version": "2026.11.16",
+  "version": "2026.12.15",
   "channels": ["wecom"],
   "skills": ["./skills"],
   "contracts": { "tools": ["wecom_mcp"] },

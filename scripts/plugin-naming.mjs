@@ -1,7 +1,7 @@
 /**
  * OpenClaw 插件分层命名契约。
  *
- * - 工作区目录、manifest id、运行时插件 id：使用同一个短 kebab-case id。
+ * - 工作区目录、manifest id、运行时插件 id：默认共用短 ID，宿主内置同名时显式映射。
  * - npm 包名：默认使用 @partme.ai/openclaw-<id>，独立品牌包显式登记。
  * - Channel id：属于外部协议层，可以与插件 id 不同，但必须在 manifest 中声明。
  * - 历史插件 id：仅用于升级文档和迁移检查，不再作为新的 canonical id。
@@ -44,6 +44,11 @@ export const LEGACY_PLUGIN_IDS = Object.freeze({
   "wechat-ipad": ["openclaw_wechat_ipad"],
   "wecom-kf": ["wecom_kf"],
 });
+
+/** 保持 npm 包名与目录稳定，避免覆盖内置 knowledge。 */
+export function manifestIdFor(id) {
+  return id === "knowledge" ? "partme-knowledge" : id;
+}
 
 export function expectedPackageName(pluginId) {
   return STANDALONE_PACKAGE_NAMES[pluginId] ?? `${PARTME_SCOPE}/openclaw-${pluginId}`;

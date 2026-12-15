@@ -21,7 +21,7 @@ TEMPLATE_LABEL (`@partme.ai/openclaw-TEMPLATE_NAME`) is a plugin for [OpenClaw](
 
 ### Prerequisites
 
-- [OpenClaw](https://github.com/openclaw/openclaw) **2026.7.1+**
+- [OpenClaw](https://github.com/openclaw/openclaw) **2026.12.15+**
 - **Node.js 22+**
 
 ### Install

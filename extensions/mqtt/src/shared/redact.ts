@@ -7,7 +7,7 @@
  */
 
 import type { MqttBrokerConfig } from "../types.js";
-import { redactSensitiveText as redactOpenClawSensitiveText } from "openclaw/plugin-sdk/security-runtime";
+import { redactSensitiveText as redactOpenClawSensitiveText } from "openclaw/plugin-sdk/logging-core";
 
 /** 将不可信错误压缩为单行、有限长度且不包含已配置凭据的诊断摘要。 */
 export function redactMqttError(value: unknown, config?: MqttBrokerConfig | null): string {

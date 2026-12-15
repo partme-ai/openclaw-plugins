@@ -12,27 +12,10 @@ import { resolveStateDir } from "../state/durable-json-map.js";
 import type { WecomConfig } from "../types/config.js";
 
 /**
- * 获取默认媒体本地路径白名单（优先 OpenClaw SDK，fallback 与 stateDir 对齐）。
+ * 获取默认媒体本地路径白名单（无会话上下文时只授权 stateDir/media）。
  */
 export async function getDefaultMediaLocalRoots(): Promise<readonly string[]> {
-  try {
-    const sdk = (await import("openclaw/plugin-sdk/core")) as {
-      getDefaultMediaLocalRoots?: () => readonly string[];
-    };
-    if (typeof sdk.getDefaultMediaLocalRoots === "function") {
-      return sdk.getDefaultMediaLocalRoots();
-    }
-  } catch {
-    // plugin-sdk 不可用或版本过低
-  }
-
-  const stateDir = path.resolve(resolveStateDir());
-  return [
-    path.join(stateDir, "media"),
-    path.join(stateDir, "agents"),
-    path.join(stateDir, "workspace"),
-    path.join(stateDir, "sandboxes"),
-  ];
+  return [path.join(path.resolve(resolveStateDir()), "media")];
 }
 
 export type GuardedLocalMediaReadResult =
@@ -40,16 +23,12 @@ export type GuardedLocalMediaReadResult =
   | { ok: false; rejectReason: string; error: string };
 
 /**
- * 合并默认根、stateDir 与用户自定义 `mediaLocalRoots`。
+ * 合并默认媒体根与用户自定义 `mediaLocalRoots`。
  */
 export async function getExtendedMediaLocalRoots(config?: WecomConfig): Promise<string[]> {
   const defaults = await getDefaultMediaLocalRoots();
   const roots: string[] = [...defaults];
 
-  const stateDir = path.resolve(resolveStateDir());
-  if (!roots.includes(stateDir)) {
-    roots.push(stateDir);
-  }
   if (config?.mediaLocalRoots) {
     for (const r of config.mediaLocalRoots) {
       const resolved = path.resolve(r.replace(/^~(?=\/|$)/, os.homedir()));

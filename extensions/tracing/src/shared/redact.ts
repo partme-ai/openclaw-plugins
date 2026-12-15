@@ -6,7 +6,7 @@
  * Gateway 生命周期内关联排障，又不会向外部 Collector 暴露原始业务 ID。
  */
 import { createHmac, randomBytes } from "node:crypto";
-import { redactSensitiveText as redactOpenClawSensitiveText } from "openclaw/plugin-sdk/security-runtime";
+import { redactSensitiveText as redactOpenClawSensitiveText } from "openclaw/plugin-sdk/logging-core";
 
 const identifierKey = randomBytes(32);
 const IDENTIFIER_ATTRIBUTES = new Set([

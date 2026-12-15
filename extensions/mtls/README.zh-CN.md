@@ -14,10 +14,10 @@
 | 项目 | 内容 |
 |---|---|
 | npm 包 | `@partme.ai/openclaw-mtls` |
-| 当前版本 | `2026.7.1` |
+| 当前版本 | `2026.12.15` |
 | 插件 ID | `mtls` |
 | Channel ID | — |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | 源码目录 | `extensions/mtls` |
 
 ## 2. 一眼看懂
@@ -72,7 +72,7 @@ TLS 客户端连接
 ## 5. 快速开始
 
 ```bash
-openclaw plugins install "@partme.ai/openclaw-mtls@2026.7.1"
+openclaw plugins install "@partme.ai/openclaw-mtls@2026.12.15"
 ```
 
 安装后先按最小权限配置，再启动 Gateway；生产环境应在隔离配置目录中完成连通性、权限和失败恢复验证。
@@ -180,7 +180,7 @@ flowchart LR
 
 ### 前置条件
 
-- OpenClaw `>= 2026.7.1`
+- OpenClaw `>= 2026.11.3`
 - Node.js `20+`
 - TLS 证书（服务器证书/私钥和用于验证客户端证书的 CA）
 

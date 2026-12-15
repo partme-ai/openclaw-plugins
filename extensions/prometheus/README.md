@@ -24,10 +24,10 @@ Exports Gateway metrics and health diagnostics. Component type: **Observability 
 | Item | Value |
 |---|---|
 | npm package | `@partme.ai/openclaw-prometheus` |
-| Version | `2026.7.1` |
+| Version | `2026.12.15` |
 | Plugin ID | `prometheus` |
 | Channel ID | — |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | Source | `extensions/prometheus` |
 
 ## 2. At a glance
@@ -82,7 +82,7 @@ Failure path: Any failed stage: record a diagnosable error, then retry, reject, 
 ## 5. Quick start
 
 ```bash
-openclaw plugins install "@partme.ai/openclaw-prometheus@2026.7.1"
+openclaw plugins install "@partme.ai/openclaw-prometheus@2026.12.15"
 ```
 
 Start with least-privilege configuration, then launch the Gateway. Validate connectivity, authorization, and recovery in an isolated profile before production use.
@@ -314,7 +314,7 @@ Default `{path}` is `/metrics`.
 
 ### Prerequisites
 
-- OpenClaw `>= 2026.7.1`
+- OpenClaw `>= 2026.11.3`
 - Node.js `22+`
 
 ### Install
@@ -402,12 +402,12 @@ pnpm run build
 pnpm dev
 pnpm test
 
-# Full build, pack, isolated install, and real OpenClaw 2026.7.1 HTTP route gate
+# Full build, pack, isolated install, and real OpenClaw 2026.12.11 HTTP route gate
 OPENCLAW_E2E_HOST_GATEWAY=1 node scripts/e2e/run-e2e.mjs --plugins prometheus --skip-browser
 ```
 
 The unified E2E uses a disposable profile and verifies Bearer rejection/acceptance,
-`openclaw_up`, the 2026.7.1 build label, health/RPC readiness, POST rejection,
+`openclaw_up`, the 2026.12.15 build label, health/RPC readiness, POST rejection,
 exact-route isolation, and 25 concurrent scrapes.
 
 ## Release version sync

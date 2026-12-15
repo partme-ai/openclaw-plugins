@@ -25,6 +25,7 @@ export type ResolveReplyPartsParams = {
   /** 原始文本 / Raw text */
   text?: string;
   /** 媒体 URL 列表 / Media URLs */
+  mediaUrl?: string;
   mediaUrls?: string[];
   /** 单块最大字符数，默认 4000 / Max chars per chunk */
   maxChunkChars?: number;
@@ -41,57 +42,29 @@ export type ResolveReplyPartsParams = {
 export async function resolveSendableOutboundReplyParts(
   params: ResolveReplyPartsParams,
 ): Promise<OutboundReplyPart[]> {
-  const sdk = await importOpenClawPluginSdk<{
-    resolveSendableOutboundReplyParts?: (p: ResolveReplyPartsParams) => Promise<OutboundReplyPart[]>;
-  }>("reply-payload");
-
-  if (typeof sdk?.resolveSendableOutboundReplyParts === "function") {
-    return sdk.resolveSendableOutboundReplyParts(params);
+  const sdk = await importOpenClawPluginSdk<typeof import("openclaw/plugin-sdk/reply-payload")>("reply-payload");
+  const normalized = sdk?.resolveSendableOutboundReplyParts?.(params);
+  const urls = normalized?.mediaUrls ?? (params.mediaUrls?.length ? params.mediaUrls : [params.mediaUrl]);
+  const chunks = await resolveTextChunksWithFallback(normalized?.trimmedText ?? params.text ?? "", params.maxChunkChars ?? 4000);
+  const parts: OutboundReplyPart[] = chunks.map((text) => ({ text }));
+  for (const url of urls) {
+    if (url?.trim()) parts.push({ mediaUrl: url.trim() });
   }
-
-  // Fallback：本地分块 + 媒体 URL 逐条追加
-  const parts: OutboundReplyPart[] = [];
-  const text = params.text?.trim() ?? "";
-  const maxChunk = params.maxChunkChars ?? 4000;
-
-  if (text) {
-    for (let i = 0; i < text.length; i += maxChunk) {
-      parts.push({ text: text.slice(i, i + maxChunk) });
-    }
-  }
-
-  for (const url of params.mediaUrls ?? []) {
-    const trimmed = url?.trim();
-    if (trimmed) parts.push({ mediaUrl: trimmed });
-  }
-
   return parts;
 }
 
-/**
- * 文本分块（带 OpenClaw fallback）/ Chunk text with optional OpenClaw delegation.
- *
- * @param text - 原始文本
- * @param maxChunkChars - 单块最大字符数
- * @returns 非空文本块数组；空文本返回 []
- */
+/** 按 Unicode 码点分块，宿主同名方法的第二个参数是已分块数组。 */
 export async function resolveTextChunksWithFallback(
   text: string,
   maxChunkChars: number,
 ): Promise<string[]> {
-  const sdk = await importOpenClawPluginSdk<{
-    resolveTextChunksWithFallback?: (t: string, m: number) => Promise<string[]>;
-  }>("reply-payload");
-
-  if (typeof sdk?.resolveTextChunksWithFallback === "function") {
-    return sdk.resolveTextChunksWithFallback(text, maxChunkChars);
+  if (!Number.isSafeInteger(maxChunkChars) || maxChunkChars <= 0) {
+    throw new RangeError("maxChunkChars must be a positive integer");
   }
-
-  const trimmed = text.trim();
-  if (!trimmed) return [];
+  const chars = Array.from(text.trim());
   const chunks: string[] = [];
-  for (let i = 0; i < trimmed.length; i += maxChunkChars) {
-    chunks.push(trimmed.slice(i, i + maxChunkChars));
+  for (let i = 0; i < chars.length; i += maxChunkChars) {
+    chunks.push(chars.slice(i, i + maxChunkChars).join(""));
   }
   return chunks;
 }

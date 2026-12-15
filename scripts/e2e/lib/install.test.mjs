@@ -116,7 +116,7 @@ test("local install consent is limited to a plugin in this checkout and extracte
       const dest = join(state, "extensions", id);
       mkdirSync(src);
       mkdirSync(dest);
-      const manifest = JSON.stringify({ id, capabilities });
+      const manifest = JSON.stringify({ id: id === "knowledge" ? "partme-knowledge" : id, capabilities });
       writeFileSync(join(src, "openclaw.plugin.json"), manifest);
       writeFileSync(join(dest, "openclaw.plugin.json"), manifest);
       const pkg = JSON.stringify({ name: packageName });

@@ -21,6 +21,7 @@ import { pathToFileURL } from "node:url";
 import os from "node:os";
 import path from "node:path";
 import type { IncomingMessage, ServerResponse } from "node:http";
+import { createChannelIngressMonitor } from "openclaw/plugin-sdk/channel-outbound";
 import type { OpenClawConfig, PluginRuntime } from "openclaw/plugin-sdk/core";
 import type { ResolvedAgentAccount } from "../types/index.js";
 import {
@@ -101,6 +102,7 @@ function buildTextFilePreview(buffer: Buffer, maxChars: number): string | undefi
  * @property error 可选错误输出函数
  */
 export type AgentWebhookParams = {
+    ingress?: Pick<ReturnType<typeof startAgentIngress>, "admit">;
     req: IncomingMessage;
     res: ServerResponse;
     /**
@@ -121,6 +123,49 @@ export type AgentWebhookParams = {
     log?: (msg: string) => void;
     error?: (msg: string) => void;
 };
+
+/** 每个账号共用一个宿主队列，只持久化已验签的业务消息，重放时使用当前账号策略。 */
+export function startAgentIngress(
+    context: Pick<AgentWebhookParams, "agent" | "config" | "core" | "log" | "error">,
+    abortSignal: AbortSignal,
+): { admit(msg: WecomAgentInboundMessage): Promise<{ kind: "durable" | "ignored" }> } {
+    const { agent, core, error } = context;
+    type Body = WecomAgentInboundMessage;
+    type Stored = { version: number; body: Body };
+    const monitor = createChannelIngressMonitor<Body, Body, Stored>({
+        queue: () => core.state.openChannelIngressQueue<Stored>({ accountId: agent.accountId }),
+        inspect: (msg) => {
+            const id = extractMsgId(msg);
+            const agentId = normalizeAgentId(extractAgentId(msg));
+            if (!id || (agentId != null && agent.agentId != null && agentId !== agent.agentId)) return null;
+            const chat = extractChatId(msg);
+            return {
+                eventId: `agent:${agentId ?? agent.agentId}:${id}`,
+                laneKey: chat ? `group:${chat}` : `dm:${extractFromUser(msg)}`,
+            };
+        },
+        payload: {
+            version: 1,
+            serialize: (msg) => msg,
+            deserialize: (msg) => msg,
+            encode: (envelope) => envelope,
+            decode: (envelope) => envelope,
+            createClaimError: (kind) => new Error(`WeCom Agent ingress: ${kind}`),
+        },
+        deliver: async (msg) => {
+            await processAgentMessage({
+                ...context, msg, fromUser: extractFromUser(msg), chatId: extractChatId(msg),
+                msgType: extractMsgType(msg), content: String(extractContent(msg) ?? ""),
+            });
+        },
+        pollIntervalMs: 300_000,
+        retention: { completedMaxEntries: 10_000, failedMaxEntries: 1_000 },
+        abortSignal,
+        onError: () => error?.("[wecom-agent] durable ingress drain failed"),
+    });
+    monitor.start();
+    return monitor;
+}
 
 /** Agent 入站消息是否进入 AI 会话的判定结果 */
 export type AgentInboundProcessDecision = {
@@ -250,6 +295,21 @@ async function handleMessageCallback(params: AgentWebhookParams): Promise<boolea
         const chatId = extractChatId(msg);
         const msgId = extractMsgId(msg);
         const eventType = String((msg as Record<string, unknown>).Event ?? "").trim().toLowerCase();
+        // 可分发的消息由宿主负责去重、恢复与按会话串行消费，不提前写入旧 dedup。
+        if (msgId && params.ingress && shouldProcessAgentInboundMessage({ msgType, fromUser, eventType }).shouldProcess) {
+            try {
+                const result = await params.ingress.admit(msg);
+                if (result.kind !== "durable") throw new Error("ingress not admitted");
+            } catch {
+                error?.("[wecom-agent] durable ingress append failed");
+                res.statusCode = 503;
+                res.end("retry");
+                return true;
+            }
+            res.statusCode = 200;
+            res.end("success");
+            return true;
+        }
         // 持久化 dedup：同一 msgId 在 TTL 内重复回调时短路，避免重复 dispatch
         if (msgId) {
             const claimed = await claimWecomAgentInboundMsgid(agent.accountId, msgId);

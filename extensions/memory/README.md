@@ -14,10 +14,10 @@ Provides retainable, recallable, and deletable local memory. Component type: **L
 | Item | Value |
 |---|---|
 | npm package | `@partme.ai/openclaw-memory` |
-| Version | `2026.7.1` |
+| Version | `2026.12.15` |
 | Plugin ID | `memory` |
 | Channel ID | — |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | Source | `extensions/memory` |
 
 ## 2. At a glance
@@ -72,7 +72,7 @@ Failure path: Any failed stage: record a diagnosable error, then retry, reject, 
 ## 5. Quick start
 
 ```bash
-openclaw plugins install "@partme.ai/openclaw-memory@2026.7.1"
+openclaw plugins install "@partme.ai/openclaw-memory@2026.12.15"
 ```
 
 Start with least-privilege configuration, then launch the Gateway. Validate connectivity, authorization, and recovery in an isolated profile before production use.
@@ -233,7 +233,7 @@ openclaw plugins install @partme.ai/openclaw-memory
 }
 ```
 
-> `hooks.allowConversationAccess=true` is OpenClaw 2026.7.1's explicit trust policy for non-bundled conversation hooks. Without it, the plugin still appears `loaded` and registers Memory Host search, but OpenClaw blocks `agent_end`, so no new memories are captured.
+> `hooks.allowConversationAccess=true` is OpenClaw 2026.12.11's explicit trust policy for non-bundled conversation hooks. Without it, the plugin still appears `loaded` and registers Memory Host search, but OpenClaw blocks `agent_end`, so no new memories are captured.
 
 | Field | Type | Default | Description |
 |-------|------|---------|-------------|

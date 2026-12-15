@@ -14,10 +14,10 @@ Provides a mutual-TLS identity boundary in front of the Gateway. Component type:
 | Item | Value |
 |---|---|
 | npm package | `@partme.ai/openclaw-mtls` |
-| Version | `2026.7.1` |
+| Version | `2026.12.15` |
 | Plugin ID | `mtls` |
 | Channel ID | — |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | Source | `extensions/mtls` |
 
 ## 2. At a glance
@@ -72,7 +72,7 @@ Failure path: Any failed stage: record a diagnosable error, then retry, reject, 
 ## 5. Quick start
 
 ```bash
-openclaw plugins install "@partme.ai/openclaw-mtls@2026.7.1"
+openclaw plugins install "@partme.ai/openclaw-mtls@2026.12.15"
 ```
 
 Start with least-privilege configuration, then launch the Gateway. Validate connectivity, authorization, and recovery in an isolated profile before production use.
@@ -163,7 +163,7 @@ Client (with client cert)
 
 ### Prerequisites
 
-- OpenClaw `>= 2026.7.1`
+- OpenClaw `>= 2026.11.3`
 - Node.js `20+`
 - TLS certificates (server cert/key and CA for client cert validation)
 

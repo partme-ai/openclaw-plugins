@@ -14,10 +14,10 @@
 | 项目 | 内容 |
 |---|---|
 | npm 包 | `@partme.ai/wechat-ipad` |
-| 当前版本 | `2026.7.1` |
+| 当前版本 | `2026.12.15` |
 | 插件 ID | `wechat-ipad` |
 | Channel ID | `wechat-ipad` |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | 源码目录 | `extensions/wechat-ipad` |
 
 ## 2. 一眼看懂
@@ -72,7 +72,7 @@
 ## 5. 快速开始
 
 ```bash
-openclaw plugins install "@partme.ai/wechat-ipad@2026.7.1"
+openclaw plugins install "@partme.ai/wechat-ipad@2026.12.15"
 ```
 
 安装后先按最小权限配置，再启动 Gateway；生产环境应在隔离配置目录中完成连通性、权限和失败恢复验证。
@@ -112,7 +112,7 @@ pnpm --filter "@partme.ai/wechat-ipad" build
 <!-- README_STANDARD_END -->
 
 
-`@partme.ai/wechat-ipad` 是 OpenClaw 2026.7.1 的可选 Channel 插件，用于连接使用方自行部署的外部 iPad 协议服务。插件通过 WebSocket 接收入站事件，通过 HTTP API 发送消息；它不包含微信底层协议实现。
+`@partme.ai/wechat-ipad` 是 OpenClaw 2026.12.11 的可选 Channel 插件，用于连接使用方自行部署的外部 iPad 协议服务。插件通过 WebSocket 接收入站事件，通过 HTTP API 发送消息；它不包含微信底层协议实现。
 
 > 这不是微信官方接口。只有同时设置 `enabled=true` 与 `acknowledgeUnofficialProtocolRisk=true` 才会建立连接。上线前必须使用隔离账号评估账号、合规、隐私和服务稳定性风险。
 
@@ -124,7 +124,7 @@ pnpm --filter "@partme.ai/wechat-ipad" build
 
 ```text
 ┌──────────────────────────┐       ┌────────────────────────────────────┐
-│ 外部 iPad 协议服务       │       │ OpenClaw Gateway 2026.7.1         │
+│ 外部 iPad 协议服务       │       │ OpenClaw Gateway 2026.11.3         │
 │ MMTLS / Protobuf / 登录态│       │                                    │
 │                          │──WS──▶│ WechatIpadBridge                   │
 │                          │       │ 鉴权/校验/心跳/重连/响应与错误边界 │
@@ -229,7 +229,7 @@ stateDiagram-v2
     disconnected --> [*]: Gateway stop
 ```
 
-`required=true` 时首次连接失败会中止插件启动；运行中断线进入有界重连。连接只有持续达到 `stableConnectionMs`，或收到 Pong、业务 heartbeat、`logged_in` 后，才清零连续重连计数，防止反复“刚连上就断开”绕过 `maxRetries`。主动停止会先清理心跳和重连定时器，避免关闭回调再次拉起连接。连接由 OpenClaw 2026.7.1 标准 `gateway.startAccount` 生命周期托管；Socket `connected` 只表示传输可达，只有外部服务上报 `login_status=logged_in` 时 `probeAccount` 才通过并驱动 `/readyz` 业务就绪。
+`required=true` 时首次连接失败会中止插件启动；运行中断线进入有界重连。连接只有持续达到 `stableConnectionMs`，或收到 Pong、业务 heartbeat、`logged_in` 后，才清零连续重连计数，防止反复“刚连上就断开”绕过 `maxRetries`。主动停止会先清理心跳和重连定时器，避免关闭回调再次拉起连接。连接由 OpenClaw 2026.12.11 标准 `gateway.startAccount` 生命周期托管；Socket `connected` 只表示传输可达，只有外部服务上报 `login_status=logged_in` 时 `probeAccount` 才通过并驱动 `/readyz` 业务就绪。
 
 成功完成 Agent 调度与回复投递后，消息 ID 才写入状态目录中的有界 JSONL 日志；目录权限为 0700、文件权限为 0600，压缩通过同目录临时文件原子替换。Agent 失败时不提交记录，允许桥接服务重试；Gateway 重启后重放相同 `msgId` 不会再次调用模型或发送回复。
 

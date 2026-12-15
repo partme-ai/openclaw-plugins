@@ -14,10 +14,10 @@
 | 项目 | 内容 |
 |---|---|
 | npm 包 | `@partme.ai/wechat-ipad` |
-| 当前版本 | `2026.7.1` |
+| 当前版本 | `2026.12.15` |
 | 插件 ID | `wechat-ipad` |
 | Channel ID | `wechat-ipad` |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | 源码目录 | `extensions/wechat-ipad` |
 
 ## 2. 一眼看懂
@@ -72,7 +72,7 @@
 ## 5. 快速开始
 
 ```bash
-openclaw plugins install "@partme.ai/wechat-ipad@2026.7.1"
+openclaw plugins install "@partme.ai/wechat-ipad@2026.12.15"
 ```
 
 安装后先按最小权限配置，再启动 Gateway；生产环境应在隔离配置目录中完成连通性、权限和失败恢复验证。
@@ -112,7 +112,7 @@ pnpm --filter "@partme.ai/wechat-ipad" build
 <!-- README_STANDARD_END -->
 
 
-`@partme.ai/wechat-ipad` 是 OpenClaw 2026.7.1 的可选 Channel 插件。它只适配一个由使用方自行部署和维护的外部服务：WebSocket 接收入站事件，HTTP API 发送消息；本插件不包含、不提供微信 iPad 底层协议实现。
+`@partme.ai/wechat-ipad` 是 OpenClaw 2026.12.11 的可选 Channel 插件。它只适配一个由使用方自行部署和维护的外部服务：WebSocket 接收入站事件，HTTP API 发送消息；本插件不包含、不提供微信 iPad 底层协议实现。
 
 > 重要：这不是微信官方接口。插件默认关闭，只有同时设置 `enabled=true` 和 `acknowledgeUnofficialProtocolRisk=true` 才会连接。请自行评估账号限制、服务条款、隐私与运维风险；正式客服优先使用企业微信官方能力。当前仓库已完成本地协议回环和 OpenClaw 契约测试，但在你的外部桥接服务及隔离微信账号上完成验收前，不能视为生产就绪。
 
@@ -122,7 +122,7 @@ pnpm --filter "@partme.ai/wechat-ipad" build
 
 ```text
 ┌──────────────────────────┐       ┌────────────────────────────────────┐
-│ 外部 iPad 协议服务       │       │ OpenClaw Gateway 2026.7.1         │
+│ 外部 iPad 协议服务       │       │ OpenClaw Gateway 2026.11.3         │
 │ MMTLS / Protobuf / 登录态│──WS──▶│ WechatIpadBridge                   │
 │                          │◀HTTP──│ 鉴权/校验/心跳/重连/错误脱敏      │
 └────────────┬─────────────┘       │        │                           │
@@ -354,7 +354,7 @@ HTTP API：
 
 插件自身仅暴露 `GET /wechat-ipad/status`，需要 OpenClaw Gateway 认证；已删除会泄露 wxid 的会话列表端点。
 
-桥接器由 OpenClaw 2026.7.1 的 `gateway.startAccount` 管理。`connected` 只表示 Socket 可达；只有收到合法 `login_status=logged_in` 后账户探针才驱动 `/readyz` 为业务就绪。热重载清理使用桥接实例所有权比较，旧生命周期不能清除新连接或新实例的去重状态。成功消息 ID 使用 0700 目录、0600 JSONL 文件持久化；只有 Agent 回复投递成功后才提交，重启重放会跳过，失败处理仍可重试。
+桥接器由 OpenClaw 2026.12.11 的 `gateway.startAccount` 管理。`connected` 只表示 Socket 可达；只有收到合法 `login_status=logged_in` 后账户探针才驱动 `/readyz` 为业务就绪。热重载清理使用桥接实例所有权比较，旧生命周期不能清除新连接或新实例的去重状态。成功消息 ID 使用 0700 目录、0600 JSONL 文件持久化；只有 Agent 回复投递成功后才提交，重启重放会跳过，失败处理仍可重试。
 
 ```mermaid
 flowchart LR

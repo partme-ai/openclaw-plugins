@@ -1,6 +1,6 @@
 {
   "name": "@partme.ai/openclaw-meituan",
-  "version": "2026.11.16",
+  "version": "2026.12.15",
   "description": "OpenClaw 美团技术服务合作中心 MTOp OpenAPI capability",
   "type": "module",
   "main": "dist/index.js",
@@ -38,7 +38,7 @@
   "devDependencies": {
     "@types/node": "^22.0.0",
     "@vitest/coverage-v8": "^4.1.6",
-    "openclaw": "2026.11.3",
+    "openclaw": "2026.12.11",
     "tsup": "^8.0.0",
     "typescript": "^5.7.0",
     "vitest": "^4.1.6"
@@ -75,8 +75,8 @@
       "minGatewayVersion": "2026.11.3"
     },
     "build": {
-      "openclawVersion": "2026.11.3",
-      "pluginSdkVersion": "2026.11.3"
+      "openclawVersion": "2026.12.11",
+      "pluginSdkVersion": "2026.12.11"
     },
     "install": {
       "npmSpec": "@partme.ai/openclaw-meituan",

@@ -54,7 +54,7 @@ export const KNOWLEDGE_E2E_CONFIG = {
 export function knowledgeConfig() {
   return {
     pluginEntry: {
-      knowledge: {
+      "partme-knowledge": {
         enabled: true,
         hooks: { allowConversationAccess: true },
         config: KNOWLEDGE_E2E_CONFIG,

@@ -14,10 +14,10 @@
 | 项目 | 内容 |
 |---|---|
 | npm 包 | `@partme.ai/wecom` |
-| 当前版本 | `2026.7.1` |
+| 当前版本 | `2026.12.15` |
 | 插件 ID | `wecom` |
 | Channel ID | `wecom` |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | 源码目录 | `extensions/wecom` |
 
 ## 2. 一眼看懂
@@ -72,7 +72,7 @@
 ## 5. 快速开始
 
 ```bash
-openclaw plugins install "@partme.ai/wecom@2026.7.1"
+openclaw plugins install "@partme.ai/wecom@2026.12.15"
 ```
 
 安装后先按最小权限配置，再启动 Gateway；生产环境应在隔离配置目录中完成连通性、权限和失败恢复验证。
@@ -112,7 +112,7 @@ pnpm --filter "@partme.ai/wecom" build
 <!-- README_STANDARD_END -->
 
 
-`@partme.ai/wecom` 面向 OpenClaw 2026.7.1，统一支持企业微信智能机器人 WebSocket、智能机器人 Webhook 和自建应用 Agent 三种接入方式。Nacos 与 WeCom 已由使用方在环境中验证，但变更配置或升级后仍应重新执行回归。
+`@partme.ai/wecom` 面向 OpenClaw 2026.12.11，统一支持企业微信智能机器人 WebSocket、智能机器人 Webhook 和自建应用 Agent 三种接入方式。Nacos 与 WeCom 已由使用方在环境中验证，但变更配置或升级后仍应重新执行回归。
 
 完整配置、媒体、流式回复和运维命令见 [README.md](./README.md)。本页用于快速理解三种模式的职责和选型边界。
 

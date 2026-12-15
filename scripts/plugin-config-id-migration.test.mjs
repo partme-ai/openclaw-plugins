@@ -33,3 +33,15 @@ test("新旧 entries 同时存在时拒绝静默覆盖", () => {
   assert.equal(result.config.plugins.entries.nacos.enabled, true);
 });
 
+
+test("官方 knowledge 默认保留，显式迁移 PartMe 时沿用库路径并检测冲突", () => {
+  const old = { enabled: true, config: { dbPath: "/data/existing.db" } };
+  const config = { plugins: { entries: { knowledge: old }, allow: ["knowledge"] } };
+  assert.equal(migratePluginConfigIds(config).changes.length, 0);
+  const moved = migratePluginConfigIds(config, undefined, { partmeKnowledge: true });
+  assert.deepEqual(moved.config.plugins.entries["partme-knowledge"], old);
+  assert.deepEqual(moved.config.plugins.allow, ["partme-knowledge"]);
+  assert.equal(config.plugins.entries.knowledge, old);
+  config.plugins.entries["partme-knowledge"] = { enabled: false };
+  assert.equal(migratePluginConfigIds(config, undefined, { partmeKnowledge: true }).conflicts.length, 1);
+});

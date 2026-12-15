@@ -1,6 +1,6 @@
 {
   "name": "@partme.ai/openclaw-tracing",
-  "version": "2026.11.16",
+  "version": "2026.12.15",
   "description": "Distributed tracing plugin for OpenClaw — capture message flows and agent interactions for debugging",
   "type": "module",
   "main": "dist/index.js",
@@ -43,6 +43,7 @@
     "directory": "extensions/tracing"
   },
   "devDependencies": {
+    "openclaw": "2026.12.11",
     "@types/node": "^22.0.0",
     "tsup": "^8.0.0",
     "typescript": "^5.7.0",
@@ -65,8 +66,8 @@
       "minHostVersion": ">=2026.11.3"
     },
     "build": {
-      "openclawVersion": "2026.11.3",
-      "pluginSdkVersion": "2026.11.3"
+      "openclawVersion": "2026.12.11",
+      "pluginSdkVersion": "2026.12.11"
     }
   },
   "exports": {

@@ -1,7 +1,7 @@
 {
   "id": "bridge",
   "name": "OpenClaw Bridge",
-  "version": "2026.11.16",
+  "version": "2026.12.15",
   "description": "OpenClaw 2026.9.6 IM context and MQ observation bridge using official hooks and outbound adapters",
   "main": "dist/index.js",
   "activation": {
@@ -12,6 +12,7 @@
   "commands": [],
   "skills": [],
   "contracts": {
+    "conversationAccess": ["read"],
     "hooks": ["before_prompt_build", "message_received", "message_sent"]
   },
   "configSchema": {

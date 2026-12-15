@@ -7,6 +7,8 @@
 
 [简体中文](./README.md)
 
+> Since 2026.12.15 use `partme-knowledge`. Only if the old `knowledge` entry belongs to PartMe, preview `node scripts/migrate-plugin-config-ids.mjs --config /path/to/openclaw.json --partme-knowledge` from this repository. Append `--write` to back up and migrate, retaining dbPath.
+
 ## 1. 组件定位
 
 提供受限写入、检索、重排与自动上下文注入。组件类型：**RAG / 知识能力**。
@@ -14,10 +16,10 @@
 | 项目 | 内容 |
 |---|---|
 | npm 包 | `@partme.ai/openclaw-knowledge` |
-| 当前版本 | `2026.7.1` |
-| 插件 ID | `knowledge` |
+| 当前版本 | `2026.12.15` |
+| 插件 ID | `partme-knowledge` |
 | Channel ID | — |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | 源码目录 | `extensions/knowledge` |
 
 ## 2. 一眼看懂
@@ -72,7 +74,7 @@
 ## 5. 快速开始
 
 ```bash
-openclaw plugins install "@partme.ai/openclaw-knowledge@2026.7.1"
+openclaw plugins install "@partme.ai/openclaw-knowledge@2026.12.15"
 ```
 
 安装后先按最小权限配置，再启动 Gateway；生产环境应在隔离配置目录中完成连通性、权限和失败恢复验证。
@@ -81,7 +83,7 @@ openclaw plugins install "@partme.ai/openclaw-knowledge@2026.7.1"
 
 | 配置层 | 路径 |
 |---|---|
-| 插件配置 | `plugins.entries.knowledge.config` |
+| 插件配置 | `plugins.entries.partme-knowledge.config` |
 | Channel 配置 | 不适用 |
 | 配置 Schema | `extensions/knowledge/openclaw.plugin.json` |
 
@@ -112,7 +114,7 @@ pnpm --filter "@partme.ai/openclaw-knowledge" build
 <!-- README_STANDARD_END -->
 
 
-适配 OpenClaw `2026.7.1` 的本地知识库 RAG 插件。插件注册 `before_prompt_build` 自动检索钩子，以及 `knowledge_add`、`knowledge_query`、`knowledge_update`、`knowledge_delete` 四个工具。
+适配 OpenClaw `2026.12.15` 的本地知识库 RAG 插件。插件注册 `before_prompt_build` 自动检索钩子，以及 `knowledge_add`、`knowledge_query`、`knowledge_update`、`knowledge_delete` 四个工具。
 
 同一 `sourceId` 的重建使用存储层原子替换，并对并发写入按调用顺序串行；SQLite 会在同一事务中更新向量与 FTS，失败时保留旧文档。
 
@@ -182,7 +184,7 @@ flowchart LR
 ## 安装与配置
 
 ```bash
-openclaw plugins install @partme.ai/openclaw-knowledge@2026.7.1
+openclaw plugins install @partme.ai/openclaw-knowledge@2026.12.15
 ```
 
 在 OpenClaw 配置中启用：
@@ -191,7 +193,7 @@ openclaw plugins install @partme.ai/openclaw-knowledge@2026.7.1
 {
   "plugins": {
     "entries": {
-      "knowledge": {
+      "partme-knowledge": {
         "enabled": true,
         "config": {
           "enabled": true,
@@ -251,7 +253,7 @@ OpenAI-compatible 模式默认读取 `OPENAI_API_KEY`、`OPENAI_BASE_URL` 和 `O
 
 - SQLite 使用同一数据库内的 namespace 专属表，表名包含稳定哈希，避免 `a:b` 与 `a_b` 碰撞。
 - `zvec` 配置 `dbPath` 后会为每个 namespace 派生独立哈希文件，并在关闭时原子落盘。
-- 早期版本对 namespace 的清洗可能产生碰撞。升级到 2026.7.1 后，含标点或大写字符的旧 namespace 表不会自动迁移；请从可信源重新索引，避免把历史碰撞数据复制到错误租户。
+- 早期版本对 namespace 的清洗可能产生碰撞。升级到 2026.12.15 后，含标点或大写字符的旧 namespace 表不会自动迁移；请从可信源重新索引，避免把历史碰撞数据复制到错误租户。
 - 旧 `accountId:mode` 数据不会自动复制到新的会话摘要 namespace；这是有意的跨租户安全边界，应从可信源重新索引。
 - 更换 embedding 模型或 dimensions 后应重新索引已有内容。
 - `embedding.requestTimeoutMs`、`embedding.maxRetries`、`embedding.maxBatchSize` 分别控制外部请求超时、瞬时错误重试和单批规模；默认值为 30000、2、64。

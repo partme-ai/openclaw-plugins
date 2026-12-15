@@ -1,7 +1,7 @@
 {
-  "id": "knowledge",
+  "id": "partme-knowledge",
   "name": "Knowledge RAG",
-  "version": "2026.11.16",
+  "version": "2026.12.15",
   "description": "Knowledge RAG engine with bounded retrieval, namespace isolation, and owner-gated file ingestion",
   "main": "dist/index.js",
   "activation": {
@@ -11,7 +11,9 @@
   "channels": [],
   "commands": [],
   "skills": [],
-  "contracts": { "tools": ["knowledge_add", "knowledge_query", "knowledge_update", "knowledge_delete"] },
+  "contracts": {
+    "conversationAccess": ["read"],
+    "tools": ["knowledge_add", "knowledge_query", "knowledge_update", "knowledge_delete"] },
   "configSchema": {
     "type": "object",
     "additionalProperties": false,

@@ -14,10 +14,10 @@
 | 项目 | 内容 |
 |---|---|
 | npm 包 | `@partme.ai/openclaw-rednode` |
-| 当前版本 | `2026.7.1` |
+| 当前版本 | `2026.12.15` |
 | 插件 ID | `rednode` |
 | Channel ID | — |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | 源码目录 | `extensions/rednode` |
 
 ## 2. 一眼看懂
@@ -72,7 +72,7 @@ Agent 小红书 Ark 操作
 ## 5. 快速开始
 
 ```bash
-openclaw plugins install "@partme.ai/openclaw-rednode@2026.7.1"
+openclaw plugins install "@partme.ai/openclaw-rednode@2026.12.15"
 ```
 
 安装后先按最小权限配置，再启动 Gateway；生产环境应在隔离配置目录中完成连通性、权限和失败恢复验证。
@@ -112,7 +112,7 @@ pnpm --filter "@partme.ai/openclaw-rednode" build
 <!-- README_STANDARD_END -->
 
 
-OpenClaw 2026.7.1 的小红书 Ark Open API capability。它不是小红书私信/内容发布渠道，也不使用浏览器自动化；只调用商家 Ark 开放平台中显式配置的 API 白名单。
+OpenClaw 2026.12.11 的小红书 Ark Open API capability。它不是小红书私信/内容发布渠道，也不使用浏览器自动化；只调用商家 Ark 开放平台中显式配置的 API 白名单。
 
 ## 能力边界
 
@@ -127,7 +127,7 @@ OpenClaw 2026.7.1 的小红书 Ark Open API capability。它不是小红书私�
 
 ```text
 ┌────────────────────────────────────────────────────────────────────┐
-│                    OpenClaw Gateway 2026.7.1                       │
+│                    OpenClaw Gateway 2026.11.3                       │
 ├────────────────────────────────────────────────────────────────────┤
 │  Owner / Agent                                                     │
 │       │ operation + path_params + query + body                     │
@@ -300,7 +300,7 @@ node scripts/e2e/run-e2e.mjs --plugins rednode --skip-browser
 pnpm --dir extensions/rednode test:coverage
 ```
 
-该场景会构建正式产物、打包 tarball 并安装到独立 OpenClaw 2026.7.1 profile。真实 Agent 发起一次 `rednode_ark_invoke`，本地 Ark 夹具不复用插件代码而独立重算 MD5；第一次返回 HTTP 502，随后验证 GET 重新签名后只重试一次、白名单路径和 Query 正确，且商品 Tool Result 回到第二轮模型上下文。
+该场景会构建正式产物、打包 tarball 并安装到独立 OpenClaw 2026.12.11 profile。真实 Agent 发起一次 `rednode_ark_invoke`，本地 Ark 夹具不复用插件代码而独立重算 MD5；第一次返回 HTTP 502，随后验证 GET 重新签名后只重试一次、白名单路径和 Query 正确，且商品 Tool Result 回到第二轮模型上下文。
 
 本地通过不代表真实小红书环境验收：上线前仍需使用官方沙箱/应用凭据验证授权范围、401/403、平台限流以及目标 operation 的真实响应结构。
 

@@ -33,6 +33,7 @@ import { WEBHOOK_PATHS, LIMITS } from "../types/const.js";
 
 /** 已注册的 Agent Webhook 目标（账号 + 配置 + 日志 + path） */
 export type AgentWebhookTarget = {
+    ingress?: import("./handler.js").AgentWebhookParams["ingress"];
     agent: ResolvedAgentAccount;
     config: OpenClawConfig;
     runtime: {
@@ -380,6 +381,7 @@ export async function handleWecomAgentWebhookRequest(
             parsed,
         },
         agent: selected.agent,
+        ingress: selected.ingress,
         config: selected.config,
         core,
         log: selected.runtime.log,

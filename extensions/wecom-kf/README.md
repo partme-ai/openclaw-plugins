@@ -26,10 +26,10 @@
 | 项目 | 内容 |
 |---|---|
 | npm 包 | `@partme.ai/wecom-kf` |
-| 当前版本 | `2026.7.1` |
+| 当前版本 | `2026.12.15` |
 | 插件 ID | `wecom-kf` |
 | Channel ID | `wecom-kf` |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | 源码目录 | `extensions/wecom-kf` |
 
 ## 2. 一眼看懂
@@ -84,7 +84,7 @@
 ## 5. 快速开始
 
 ```bash
-openclaw plugins install "@partme.ai/wecom-kf@2026.7.1"
+openclaw plugins install "@partme.ai/wecom-kf@2026.12.15"
 ```
 
 安装后先按最小权限配置，再启动 Gateway；生产环境应在隔离配置目录中完成连通性、权限和失败恢复验证。
@@ -483,7 +483,7 @@ cd extensions/wecom-kf
 pnpm test
 pnpm typecheck
 
-# OpenClaw 2026.7.1 安装态协议闭环（本机 AES/OpenAPI 夹具）
+# OpenClaw 2026.12.11 安装态协议闭环（本机 AES/OpenAPI 夹具）
 OPENCLAW_E2E_HOST_GATEWAY=1 node scripts/e2e/run-e2e.mjs --plugins wecom-kf --skip-browser
 ```
 

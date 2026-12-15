@@ -1,7 +1,7 @@
 /**
  * 企业微信 OpenClaw 通道插件主入口（index）
  *
- * - `defineChannelPluginEntry`：注册 full 模式 HTTP 路由、MCP tool、before_prompt_build 提示
+ * - `defineChannelPluginEntry`：注册 full 模式 HTTP 路由、MCP tool
  * - Bot Webhook：`/plugins/wecom/bot` 等 → transport/server.handleWecomWebhookRequest
  * - Agent Webhook：`/plugins/wecom/agent` → createWecomAgentWebhookHandler
  * - 临时媒体：`/wecom-media` → outbound.handleTempMediaRequest
@@ -117,17 +117,7 @@ const plugin: OpenClawPluginDefinition = defineChannelPluginEntry({
       auth: "plugin",
     });
 
-    api.on("before_prompt_build", (_event, ctx) => {
-      if (ctx?.channelId !== CHANNEL_ID) {
-        return;
-      }
-      return {
-        appendSystemContext: [
-          "重要：涉及发送图片/视频/语音/文件给用户时，请务必使用 `MEDIA:` 指令。详见 wecom-send-media 这个 skill（技能）。",
-          "重要：当需要向用户发送结构化卡片消息（如通知、投票、按钮选择等）时，请在回复中直接输出 JSON 代码块（```json ... ```），其中 card_type 字段标明卡片类型。详见 wecom-send-template-card 技能。",
-        ].join("\n"),
-      };
-    });
+
   },
 });
 

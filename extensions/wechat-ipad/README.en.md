@@ -1,6 +1,6 @@
 # OpenClaw WeChat iPad External Bridge
 
-`@partme.ai/wechat-ipad` is an opt-in OpenClaw 2026.7.1 channel for a separately operated external bridge. It consumes inbound events over WebSocket and sends messages through HTTP; it does not ship or implement the underlying WeChat iPad protocol.
+`@partme.ai/wechat-ipad` is an opt-in OpenClaw 2026.12.11 channel for a separately operated external bridge. It consumes inbound events over WebSocket and sends messages through HTTP; it does not ship or implement the underlying WeChat iPad protocol.
 
 This is not an official WeChat API. The plugin is disabled by default and requires both `enabled=true` and `acknowledgeUnofficialProtocolRisk=true`. Evaluate account, terms, privacy, and operational risk yourself. It is not production-ready for your deployment until the external bridge and an isolated account pass real-environment acceptance tests.
 
@@ -21,7 +21,7 @@ The text diagram is retained for terminals and raw Markdown; the Mermaid diagram
 
 ```text
 ┌──────────────────────────┐       ┌────────────────────────────────────┐
-│ External iPad bridge     │       │ OpenClaw Gateway 2026.7.1         │
+│ External iPad bridge     │       │ OpenClaw Gateway 2026.11.3         │
 │ protocol / login state   │──WS──▶│ WechatIpadBridge                   │
 │                          │◀HTTP──│ auth/validation/heartbeat/reconnect│
 └────────────┬─────────────┘       │        │                           │

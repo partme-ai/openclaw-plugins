@@ -14,10 +14,10 @@ Provides bidirectional Gotify messaging, backlog recovery, and diagnostics. Comp
 | Item | Value |
 |---|---|
 | npm package | `@partme.ai/openclaw-gotify` |
-| Version | `2026.7.1` |
+| Version | `2026.12.15` |
 | Plugin ID | `gotify` |
 | Channel ID | `gotify` |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | Source | `extensions/gotify` |
 
 ## 2. At a glance
@@ -72,7 +72,7 @@ Failure path: Any failed stage: record a diagnosable error, then retry, reject, 
 ## 5. Quick start
 
 ```bash
-openclaw plugins install "@partme.ai/openclaw-gotify@2026.7.1"
+openclaw plugins install "@partme.ai/openclaw-gotify@2026.12.15"
 ```
 
 Start with least-privilege configuration, then launch the Gateway. Validate connectivity, authorization, and recovery in an isolated profile before production use.
@@ -165,7 +165,7 @@ flowchart LR
     G -->|"REST backlog"| R["Bounded replay<br/>monotonic cursor"]
     W --> Q["Per-account ordered queue"]
     R --> Q
-    Q --> A["OpenClaw 2026.7.1 Agent"]
+    Q --> A["OpenClaw 2026.12.11 Agent"]
     A -->|"single POST /message"| G
 ```
 
@@ -198,7 +198,7 @@ User API is not required for normal send/receive workflows. Keep runtime least-p
 
 ### Prerequisites
 
-- OpenClaw `>= 2026.7.1`
+- OpenClaw `>= 2026.11.3`
 - Node.js `22+`
 - A running Gotify server
 
@@ -208,7 +208,7 @@ User API is not required for normal send/receive workflows. Keep runtime least-p
 openclaw plugins install @partme.ai/openclaw-gotify
 ```
 
-Requires `@partme.ai/openclaw-message-sdk >= 2026.6.1` and OpenClaw `>= 2026.7.1`.
+Requires `@partme.ai/openclaw-message-sdk >= 2026.6.1` and OpenClaw `>= 2026.11.3`.
 
 ### Minimal Config
 

@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, feature/*]
+    branches: [main, feature/*, test/*]
     paths: ["extensions/**", "scripts/**", "doc/**", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", "tsconfig.base.json", ".github/workflows/**"]
   pull_request:
     branches: [main]
@@ -24,8 +24,10 @@ jobs:
         with:
           node-version: 24.18.0
       - id: detect
+        env:
+          BASE: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before || 'origin/main' }}
         run: |
-          PLUGINS=$(node scripts/ci-detect.mjs --json --base origin/main)
+          PLUGINS=$(node scripts/ci-detect.mjs --json --base "$BASE")
           echo "plugins=$PLUGINS" >> $GITHUB_OUTPUT
           echo "Detected: $PLUGINS"
 

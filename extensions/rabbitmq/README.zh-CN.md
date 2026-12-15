@@ -24,10 +24,10 @@
 | 项目 | 内容 |
 |---|---|
 | npm 包 | `@partme.ai/openclaw-rabbitmq` |
-| 当前版本 | `2026.7.1` |
+| 当前版本 | `2026.12.15` |
 | 插件 ID | `rabbitmq` |
 | Channel ID | `rabbitmq` |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | 源码目录 | `extensions/rabbitmq` |
 
 ## 2. 一眼看懂
@@ -82,7 +82,7 @@ AMQP 消息与 Agent 回复
 ## 5. 快速开始
 
 ```bash
-openclaw plugins install "@partme.ai/openclaw-rabbitmq@2026.7.1"
+openclaw plugins install "@partme.ai/openclaw-rabbitmq@2026.12.15"
 ```
 
 安装后先按最小权限配置，再启动 Gateway；生产环境应在隔离配置目录中完成连通性、权限和失败恢复验证。
@@ -291,7 +291,7 @@ Agent Turn 仍运行时先 NACK，否则旧 Turn 的外部副作用与 Broker �
 
 ### 先决条件
 
-- OpenClaw `>= 2026.7.1`
+- OpenClaw `>= 2026.11.3`
 - Node.js `22+`
 - RabbitMQ 服务器 `>= 3.8`
 

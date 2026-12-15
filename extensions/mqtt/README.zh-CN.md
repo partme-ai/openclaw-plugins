@@ -25,10 +25,10 @@
 | 项目 | 内容 |
 |---|---|
 | npm 包 | `@partme.ai/openclaw-mqtt` |
-| 当前版本 | `2026.7.1` |
+| 当前版本 | `2026.12.15` |
 | 插件 ID | `mqtt` |
 | Channel ID | `mqtt` |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | 源码目录 | `extensions/mqtt` |
 
 ## 2. 一眼看懂
@@ -83,7 +83,7 @@ MQTT 消息与会话结果
 ## 5. 快速开始
 
 ```bash
-openclaw plugins install "@partme.ai/openclaw-mqtt@2026.7.1"
+openclaw plugins install "@partme.ai/openclaw-mqtt@2026.12.15"
 ```
 
 安装后先按最小权限配置，再启动 Gateway；生产环境应在隔离配置目录中完成连通性、权限和失败恢复验证。
@@ -251,7 +251,7 @@ Aedes MQTT broker 随进程启动，支持 MQTT 3.1 和 MQTT 3.1.1。当前 Aede
 
 `keyPrefix` 必须按环境唯一，避免共享 Redis 时键空间冲突。`packetTTL` 是离线 QoS 消息保留秒数，`0` 表示不限制。不要让多个 Gateway 同时使用同一 MQTT persistence keyPrefix；需要水平扩展时，应部署独立的生产 MQTT Broker，再由专门的外部 Broker client 渠道接入，而不是把多个内嵌 Broker 伪装成一个集群。
 
-> 迁移说明：`nedb` 后端已移除。其依赖使用了 Node.js 新版本已删除的 `util.isDate`，与 OpenClaw 2026.7.1 的 Node 基线不兼容。旧配置会在启动时明确失败，请迁移到本地 `level` 或生产集群使用的 `redis`。
+> 迁移说明：`nedb` 后端已移除。其依赖使用了 Node.js 新版本已删除的 `util.isDate`，与 OpenClaw 2026.12.11 的 Node 基线不兼容。旧配置会在启动时明确失败，请迁移到本地 `level` 或生产集群使用的 `redis`。
 
 ## 消息处理时序
 
@@ -296,7 +296,7 @@ sequenceDiagram
 
 ### 前置条件
 
-- OpenClaw `>= 2026.7.1`
+- OpenClaw `>= 2026.11.3`
 - Node.js `>=22.22.3 <23`、`>=24.15.0 <25` 或 `>=25.9.0`
 
 ### 安装
@@ -305,7 +305,7 @@ sequenceDiagram
 openclaw plugins install @partme.ai/openclaw-mqtt
 ```
 
-依赖：`@partme.ai/openclaw-message-sdk 2026.7.1`。
+依赖：`@partme.ai/openclaw-message-sdk 2026.12.15`。
 
 ### message-sdk 复用
 
@@ -499,7 +499,7 @@ openclaw-mqtt/
 
 | 项目 | 版本 |
 |------|------|
-| @partme.ai/openclaw-mqtt | 2026.7.1 |
+| @partme.ai/openclaw-mqtt | 2026.12.15 |
 | 推荐 Node | 24.15.0+（同时支持规定范围内的 Node 22 / 25） |
 
 ## 安全
@@ -510,7 +510,7 @@ openclaw-mqtt/
 - **账号隔离**：需要跨账号授权时使用 `aclRules[].accountId`，规则只精确匹配指定账号
 - **审计日志**：启用 `audit.enabled` 输出结构化 JSON 日志，兼容 ELK/SIEM
 - **业务正文不进运行日志**：入站日志仅记录 `textLength`，不再打印前 100 字符；Topic、Client、
-  Session 与底层异常先经过 OpenClaw 2026.7.1 `security-runtime` 和插件凭据规则。
+  Session 与底层异常先经过 OpenClaw 2026.12.11 `security-runtime` 和插件凭据规则。
 
 ```text
 MQTT 入站 / Broker 错误

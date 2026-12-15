@@ -79,6 +79,12 @@ export function checkReadmeStructure() {
         if (index >= 0 && index <= previous) failures.push(`${id}/${file}: 章节顺序错误 ${heading}`);
         previous = index;
       }
+      if (!block.includes("`" + pkg.version + "`")) {
+        failures.push(`${id}/${file}: 版本与 package.json 不一致`);
+      }
+      if (id !== "message-sdk" && !block.includes(`${pkg.name}@${pkg.version}`)) {
+        failures.push(`${id}/${file}: 快速安装版本与发布包不一致`);
+      }
       const textDiagrams = [...block.matchAll(/^```text\s*$/gmu)].length;
       if (textDiagrams < 2) failures.push(`${id}/${file}: 标准区块至少需要 2 个 text 图`);
       if (/^```mermaid\s*$/mu.test(block)) failures.push(`${id}/${file}: 标准区块不得依赖 Mermaid`);

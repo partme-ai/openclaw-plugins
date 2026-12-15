@@ -14,10 +14,10 @@
 | 项目 | 内容 |
 |---|---|
 | npm 包 | `@partme.ai/openclaw-stomp` |
-| 当前版本 | `2026.7.1` |
+| 当前版本 | `2026.12.15` |
 | 插件 ID | `stomp` |
 | Channel ID | `stomp-tcp` |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | 源码目录 | `extensions/stomp` |
 
 ## 2. 一眼看懂
@@ -72,7 +72,7 @@ STOMP Frame 与交付状态
 ## 5. 快速开始
 
 ```bash
-openclaw plugins install "@partme.ai/openclaw-stomp@2026.7.1"
+openclaw plugins install "@partme.ai/openclaw-stomp@2026.12.15"
 ```
 
 安装后先按最小权限配置，再启动 Gateway；生产环境应在隔离配置目录中完成连通性、权限和失败恢复验证。
@@ -112,7 +112,7 @@ pnpm --filter "@partme.ai/openclaw-stomp" build
 <!-- README_STANDARD_END -->
 
 
-面向 OpenClaw 2026.7.1 的原生 TCP/TLS STOMP 1.2 渠道。插件接收有界的 STOMP 连接，将 `SEND` 帧路由到已配置的 Agent，并通过连接级主题返回 Agent 回复。
+面向 OpenClaw 2026.12.11 的原生 TCP/TLS STOMP 1.2 渠道。插件接收有界的 STOMP 连接，将 `SEND` 帧路由到已配置的 Agent，并通过连接级主题返回 Agent 回复。
 
 [English](README.md)
 
@@ -468,6 +468,6 @@ pnpm --filter @partme.ai/openclaw-stomp test
 pnpm --filter @partme.ai/openclaw-stomp build
 ```
 
-2026-07-17 本地门禁：11 个测试文件、58 个测试通过，typecheck 通过；覆盖 TCP/TLS、累计 ACK、NACK 重投、事务动作总量、durable 认证重连与离线排队、半开连接心跳超时、慢消费者失败语义、重复启动失败关闭、停机期间 Agent 回复投递和零订阅失败语义。最终 build、覆盖率、tarball 与 OpenClaw 2026.7.1 E2E 见生产优化计划。
+2026-07-17 本地门禁：11 个测试文件、58 个测试通过，typecheck 通过；覆盖 TCP/TLS、累计 ACK、NACK 重投、事务动作总量、durable 认证重连与离线排队、半开连接心跳超时、慢消费者失败语义、重复启动失败关闭、停机期间 Agent 回复投递和零订阅失败语义。最终 build、覆盖率、tarball 与 OpenClaw 2026.12.11 E2E 见生产优化计划。
 
 许可证：MIT。

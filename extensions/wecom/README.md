@@ -26,10 +26,10 @@
 | 项目 | 内容 |
 |---|---|
 | npm 包 | `@partme.ai/wecom` |
-| 当前版本 | `2026.7.1` |
+| 当前版本 | `2026.12.15` |
 | 插件 ID | `wecom` |
 | Channel ID | `wecom` |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | 源码目录 | `extensions/wecom` |
 
 ## 2. 一眼看懂
@@ -84,7 +84,7 @@
 ## 5. 快速开始
 
 ```bash
-openclaw plugins install "@partme.ai/wecom@2026.7.1"
+openclaw plugins install "@partme.ai/wecom@2026.12.15"
 ```
 
 安装后先按最小权限配置，再启动 Gateway；生产环境应在隔离配置目录中完成连通性、权限和失败恢复验证。
@@ -126,7 +126,7 @@ pnpm --filter "@partme.ai/wecom" build
 
 `@partme.ai/wecom` 用于把 OpenClaw 接入企业微信。它面向中国企业微信用户，支持智能机器人 Bot WebSocket、Bot HTTP Webhook 和自建应用 Agent 三条路径：Bot 负责低门槛交互式对话与流式回复，Agent 负责主动推送、Cron 定时投递、部门/标签广播和完整文件兜底。
 
-当前插件包版本：`2026.7.1`。OpenClaw 兼容基线为 `>=2026.7.1`，依赖 `@partme.ai/openclaw-message-sdk`：`2026.7.1`。测试数量会随实现演进，请以当前 `pnpm test` 输出为准。
+当前插件包版本：`2026.12.15`。OpenClaw 兼容基线为 `>=2026.11.3`，依赖 `@partme.ai/openclaw-message-sdk`：`2026.12.15`。测试数量会随实现演进，请以当前 `pnpm test` 输出为准。
 
 ## ✨ 核心能力
 
@@ -288,7 +288,7 @@ Agent 安装态闭环既保留字符速览，也提供可渲染 Mermaid：
 加密 XML 回调
       │ AES/SHA1 验签解密
       ▼
-OpenClaw 2026.7.1 Gateway
+OpenClaw 2026.12.11 Gateway
       │ Agent Turn
       ▼
 本地模型夹具 ──回复──> WeCom Agent API 客户端
@@ -302,7 +302,7 @@ Gateway 重启后重放 ────────────────┘
 
 ```mermaid
 flowchart LR
-  Callback["加密 XML 回调"] -->|"AES/SHA1 验签解密"| Gateway["OpenClaw 2026.7.1 Gateway"]
+  Callback["加密 XML 回调"] -->|"AES/SHA1 验签解密"| Gateway["OpenClaw 2026.12.11 Gateway"]
   Gateway --> Turn["Agent Turn"]
   Turn --> Model["OpenAI-compatible 本地模型夹具"]
   Model --> Client["WeCom Agent API 客户端"]

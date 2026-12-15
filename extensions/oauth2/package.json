@@ -1,6 +1,6 @@
 {
   "name": "@partme.ai/openclaw-oauth2",
-  "version": "2026.11.16",
+  "version": "2026.12.15",
   "description": "Standard OAuth2/OIDC client reverse proxy for OpenClaw, powered by openid-client",
   "type": "module",
   "main": "dist/index.js",
@@ -44,6 +44,7 @@
     "openid-client": "^6.8.4"
   },
   "devDependencies": {
+    "openclaw": "2026.12.11",
     "@types/node": "^22.0.0",
     "tsup": "^8.0.0",
     "typescript": "^5.7.0",
@@ -59,8 +60,8 @@
       "minHostVersion": ">=2026.11.3"
     },
     "build": {
-      "openclawVersion": "2026.11.3",
-      "pluginSdkVersion": "2026.11.3"
+      "openclawVersion": "2026.12.11",
+      "pluginSdkVersion": "2026.12.11"
     },
     "compat": {
       "pluginApi": ">=2026.11.3",

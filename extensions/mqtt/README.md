@@ -25,10 +25,10 @@ Provides an embedded broker, topic bindings, and a reliable inbound queue. Compo
 | Item | Value |
 |---|---|
 | npm package | `@partme.ai/openclaw-mqtt` |
-| Version | `2026.7.1` |
+| Version | `2026.12.15` |
 | Plugin ID | `mqtt` |
 | Channel ID | `mqtt` |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | Source | `extensions/mqtt` |
 
 ## 2. At a glance
@@ -83,7 +83,7 @@ Failure path: Any failed stage: record a diagnosable error, then retry, reject, 
 ## 5. Quick start
 
 ```bash
-openclaw plugins install "@partme.ai/openclaw-mqtt@2026.7.1"
+openclaw plugins install "@partme.ai/openclaw-mqtt@2026.12.15"
 ```
 
 Start with least-privilege configuration, then launch the Gateway. Validate connectivity, authorization, and recovery in an isolated profile before production use.
@@ -223,7 +223,7 @@ The embedded Broker is intentionally a single-Gateway deployment. Redis provides
 
 `keyPrefix` must be unique per Gateway/environment to prevent key-space collisions. `packetTTL` is the offline QoS packet TTL in seconds; `0` means unlimited. Do not point multiple Gateway processes at the same persistence prefix. For horizontal scaling, deploy a standalone production MQTT Broker instead of treating embedded Brokers as a cluster.
 
-> Migration: the `nedb` backend was removed because its dependency uses `util.isDate`, which is unavailable on the Node.js baseline required by OpenClaw 2026.7.1. Old configurations now fail fast; migrate to local `level` or production `redis`.
+> Migration: the `nedb` backend was removed because its dependency uses `util.isDate`, which is unavailable on the Node.js baseline required by OpenClaw 2026.12.11. Old configurations now fail fast; migrate to local `level` or production `redis`.
 
 ## Message Sequence
 
@@ -268,7 +268,7 @@ An ACL rule with `accountId` matches only when the caller supplies that exact ac
 
 ### Prerequisites
 
-- OpenClaw `>= 2026.7.1`
+- OpenClaw `>= 2026.11.3`
 - Node.js `>=22.22.3 <23`, `>=24.15.0 <25`, or `>=25.9.0`
 
 ### Install
@@ -277,7 +277,7 @@ An ACL rule with `accountId` matches only when the caller supplies that exact ac
 openclaw plugins install @partme.ai/openclaw-mqtt
 ```
 
-Requires `@partme.ai/openclaw-message-sdk 2026.7.1`.
+Requires `@partme.ai/openclaw-message-sdk 2026.12.15`.
 
 ### Minimal Config
 
@@ -449,7 +449,7 @@ openclaw-mqtt/
 
 | Item | Version |
 |------|---------|
-| @partme.ai/openclaw-mqtt | 2026.7.1 |
+| @partme.ai/openclaw-mqtt | 2026.12.15 |
 | Recommended Node | 24.15.0+ (supported Node 22 / 25 ranges also work) |
 
 ## Security
@@ -460,7 +460,7 @@ openclaw-mqtt/
 - **Account isolation**: use `aclRules[].accountId` for cross-account authorization; matching is exact
 - **Audit logging**: enable `audit.enabled` for structured JSON logs compatible with ELK/SIEM
 - **No message body in runtime logs**: inbound logs expose `textLength`, not the first payload bytes.
-  Topic/client/session values and transport errors cross the OpenClaw 2026.7.1 security runtime plus
+  Topic/client/session values and transport errors cross the OpenClaw 2026.12.11 security runtime plus
   MQTT-specific password, URI, and Authorization rules before logging.
 
 ```text

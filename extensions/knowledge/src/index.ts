@@ -214,7 +214,7 @@ import { createKnowledgeDeleteTool } from './tools/knowledge-delete.js';
  *              「模型自服务 CRUD」双层能力面。
  */
 const plugin: OpenClawPluginDefinition = definePluginEntry({
-  id: 'knowledge',
+  id: 'partme-knowledge',
   name: 'Knowledge RAG',
   description: '知识库 RAG 引擎 — 自动检索注入 + AI 自主知识管理',
   /**
