@@ -47,7 +47,7 @@ const APPROVED_E2E_ARTIFACT_SHA256 = {
   "wecom-kf": "77ce7da4c8505ad4a50d11078cd7d4f84725cbed334cd6654c5f0a2d24572501",
   tracing: "08a3594a2959f39cc3b6c742b1c21bb38b1d445dc149c2acb6ce7d8ca5f0f086",
   mqtt: "22e8c2d36734a5b1d2dc290fbf5bca1901cfe629c997caae1aff04f213041d01",
-  "web-mqtt": "ecec800e6b5c40d81ff9e416f5e2fd0f9e1abcedea3e4ba4b58d74b71a5b718b",
+  "web-mqtt": "4e7e4b30532a31da0e75c6e6bfbd3a06b53d9e898ee8085196dce0bf22dedbff",
   "web-socket": "6864c556f3a4dcc629c369190827f19802320fcc10cf0e8c6897e12bd2573708",
   rabbitmq: "b01b64666b0d8c5b7d901cbdc86b2c5d6ef8db9a92a2af18727a34b9709747f5",
   "redis-stream": "a29820cf2452844d773fbf3b19d07501117a8535fb44f0670a869ff0e7fbef5b",
