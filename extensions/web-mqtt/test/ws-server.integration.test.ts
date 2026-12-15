@@ -50,6 +50,35 @@ afterEach(async () => {
 });
 
 describe("web-mqtt ws-server integration", () => {
+  it("同一批 WebSocket 帧分段传入 CONNECT 时返回完整 CONNACK", async () => {
+    await startWebMqttServer(baseConfig, vi.fn());
+    const ws = new WebSocket(`ws://127.0.0.1:${baseConfig.port}${baseConfig.path}`, "mqtt");
+    try {
+      await new Promise<void>((resolve, reject) => {
+        ws.once("error", reject);
+        ws.once("open", resolve);
+      });
+      const reply = new Promise<Buffer>((resolve, reject) => {
+        const timer = setTimeout(() => reject(new Error("CONNACK timeout")), 2000);
+        // 响应也可能分多帧送达，按协议长度收齐四字节。
+        const chunks: Buffer[] = [];
+        ws.on("message", (data) => {
+          chunks.push(data as Buffer);
+          const bytes = Buffer.concat(chunks);
+          if (bytes.length < 4) return;
+          clearTimeout(timer);
+          resolve(bytes);
+        });
+      });
+      // MQTT 3.1.1 clean session，客户端标识 abc。模拟 MQTT.js 的多帧写入。
+      const packet = Buffer.from("100f00044d5154540402003c0003616263", "hex");
+      for (const byte of packet) ws.send(Buffer.from([byte]));
+      expect(await reply).toEqual(Buffer.from([0x20, 2, 0, 0]));
+    } finally {
+      ws.terminate();
+    }
+  });
+
   it("should accept publish and invoke inbound handler", async () => {
     const inboundSpy = vi.fn();
     await startWebMqttServer(baseConfig, inboundSpy);

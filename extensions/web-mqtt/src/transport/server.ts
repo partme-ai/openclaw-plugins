@@ -99,6 +99,8 @@ export async function startWebMqttServer(config: WebMqttConfig, onInbound: Inbou
     wss = new WebSocketServer({
       server,
       path: config.path,
+      // Node 26 下 Aedes 每次 readable 只取一个块。同批多帧必须逐次唤醒读取。
+      allowSynchronousEvents: false,
       perMessageDeflate: config.ws.compress,
       maxPayload: config.ws.maxFrameSize,
       clientTracking: true,
