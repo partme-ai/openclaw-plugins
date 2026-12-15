@@ -14,10 +14,10 @@
 | 项目 | 内容 |
 |---|---|
 | npm 包 | `@partme.ai/openclaw-web-socket` |
-| 当前版本 | `2026.7.1` |
+| 当前版本 | `2026.12.15` |
 | 插件 ID | `web-socket` |
 | Channel ID | `web-socket` |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | 源码目录 | `extensions/web-socket` |
 
 ## 2. 一眼看懂
@@ -72,7 +72,7 @@ WebSocket 消息与连接状态
 ## 5. 快速开始
 
 ```bash
-openclaw plugins install "@partme.ai/openclaw-web-socket@2026.7.1"
+openclaw plugins install "@partme.ai/openclaw-web-socket@2026.12.15"
 ```
 
 安装后先按最小权限配置，再启动 Gateway；生产环境应在隔离配置目录中完成连通性、权限和失败恢复验证。
@@ -112,7 +112,7 @@ pnpm --filter "@partme.ai/openclaw-web-socket" build
 <!-- README_STANDARD_END -->
 
 
-OpenClaw 2026.7.1+ 的生产型 WebSocket 渠道插件。它不是一个简单的 Socket 转发器，而是把外部长连接转换为 OpenClaw 的标准消息、Agent 会话与回复管线，并负责鉴权、限流、心跳、背压和断线治理。
+OpenClaw 2026.12.11+ 的生产型 WebSocket 渠道插件。它不是一个简单的 Socket 转发器，而是把外部长连接转换为 OpenClaw 的标准消息、Agent 会话与回复管线，并负责鉴权、限流、心跳、背压和断线治理。
 
 ## 它解决什么问题
 

@@ -24,10 +24,10 @@
 | 项目 | 内容 |
 |---|---|
 | npm 包 | `@partme.ai/openclaw-gotify` |
-| 当前版本 | `2026.7.1` |
+| 当前版本 | `2026.12.15` |
 | 插件 ID | `gotify` |
 | Channel ID | `gotify` |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | 源码目录 | `extensions/gotify` |
 
 ## 2. 一眼看懂
@@ -82,7 +82,7 @@ Gotify 推送与可恢复消费状态
 ## 5. 快速开始
 
 ```bash
-openclaw plugins install "@partme.ai/openclaw-gotify@2026.7.1"
+openclaw plugins install "@partme.ai/openclaw-gotify@2026.12.15"
 ```
 
 安装后先按最小权限配置，再启动 Gateway；生产环境应在隔离配置目录中完成连通性、权限和失败恢复验证。
@@ -151,7 +151,7 @@ pnpm --filter "@partme.ai/openclaw-gotify" build
 
 ## 前置要求
 
-- 已安装 [OpenClaw](https://github.com/openclaw/openclaw)（`>=2026.7.1`，见 `package.json` 中 `peerDependencies` 与 `openclaw.compat` / `openclaw.build`）
+- 已安装 [OpenClaw](https://github.com/openclaw/openclaw)（`>=2026.12.15`，见 `package.json` 中 `peerDependencies` 与 `openclaw.compat` / `openclaw.build`）
 - **Node.js 22+**（与官方 [Building plugins](https://docs.openclaw.ai/plugins/building-plugins) 前置要求一致）
 - 一个运行中的 [Gotify 服务器](https://gotify.net/docs/install)（v2.x+）
 
@@ -163,7 +163,7 @@ pnpm --filter "@partme.ai/openclaw-gotify" build
 openclaw plugins install @partme.ai/openclaw-gotify
 ```
 
-最低依赖：`@partme.ai/openclaw-message-sdk >= 2026.6.1`、OpenClaw `>= 2026.7.1`。
+最低依赖：`@partme.ai/openclaw-message-sdk >= 2026.6.1`、OpenClaw `>= 2026.11.3`。
 
 然后在 `channels.gotify` 中填写配置（见下文）。
 
@@ -358,7 +358,7 @@ flowchart LR
     REPLAY --> ORDER["账号级有界顺序队列<br/>maxBufferedMessages"]
     BUFFER --> ORDER
     ORDER --> ACCESS["allowedAppId + DM Policy + 幂等"]
-    ACCESS --> AGENT["OpenClaw 2026.7.1<br/>Agent + Transcript + 回复"]
+    ACCESS --> AGENT["OpenClaw 2026.12.11<br/>Agent + Transcript + 回复"]
     AGENT --> RETRY{"Agent 与回复均成功?"}
     AGENT -->|"回复 POST /message"| GOTIFY
     RETRY -->|"失败且未耗尽"| BACKOFF["指数退避<br/>保持消息顺序"]

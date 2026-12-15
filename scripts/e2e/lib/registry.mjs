@@ -41,7 +41,7 @@ export const EXTENSION_INVENTORY = [
   { id: "oauth2", filter: "@partme.ai/openclaw-oauth2", dir: "extensions/oauth2", type: "infra", category: "infra", e2eAdapter: true, dockerRequired: false, dockerServices: [] },
   { id: "tracing", filter: "@partme.ai/openclaw-tracing", dir: "extensions/tracing", type: "infra", category: "infra", e2eAdapter: true, dockerRequired: true, dockerServices: ["otel-collector"] },
   { id: "prometheus", filter: "@partme.ai/openclaw-prometheus", dir: "extensions/prometheus", type: "infra", category: "infra", e2eAdapter: true, dockerRequired: false, dockerServices: [] },
-  { id: "knowledge", filter: "@partme.ai/openclaw-knowledge", dir: "extensions/knowledge", type: "capability", category: "capability", e2eAdapter: true, dockerRequired: false, dockerServices: [] },
+  { id: "knowledge", manifestId: "partme-knowledge", filter: "@partme.ai/openclaw-knowledge", dir: "extensions/knowledge", type: "capability", category: "capability", e2eAdapter: true, dockerRequired: false, dockerServices: [] },
   { id: "memory", filter: "@partme.ai/openclaw-memory", dir: "extensions/memory", type: "memory", category: "memory", e2eAdapter: true, dockerRequired: false, dockerServices: [] },
   { id: "openmem", filter: "@partme.ai/openclaw-openmem", dir: "extensions/openmem", type: "memory", category: "memory", e2eAdapter: true, dockerRequired: false, dockerServices: [] },
   { id: "message-sdk", filter: "@partme.ai/openclaw-message-sdk", dir: "extensions/message-sdk", type: "sdk", category: "sdk", e2eAdapter: false, dockerRequired: false, dockerServices: [] },
@@ -171,7 +171,7 @@ export const PLUGIN_REGISTRY = [
     isolated: true,
   },
   {
-    id: "knowledge",
+    id: "knowledge", manifestId: "partme-knowledge",
     category: "capability",
     filter: "@partme.ai/openclaw-knowledge",
     dir: "extensions/knowledge",

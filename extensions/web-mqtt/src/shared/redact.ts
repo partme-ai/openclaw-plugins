@@ -3,7 +3,7 @@
  * 第三方 WebSocket/Aedes 错误只允许以单行、有限长度摘要进入 `/mqtt-ws/status`。
  */
 import type { WebMqttConfig } from "../types.js";
-import { redactSensitiveText as redactOpenClawSensitiveText } from "openclaw/plugin-sdk/security-runtime";
+import { redactSensitiveText as redactOpenClawSensitiveText } from "openclaw/plugin-sdk/logging-core";
 
 export function redactWebMqttError(value: unknown, config?: WebMqttConfig | null): string {
   // 插件以 ESM 发布；静态导入 peer runtime 才能保证真实 Gateway 一定执行官方脱敏规则。

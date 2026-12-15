@@ -14,10 +14,10 @@ Provides recoverable and observable cross-channel forwarding. Component type: **
 | Item | Value |
 |---|---|
 | npm package | `@partme.ai/openclaw-router` |
-| Version | `2026.7.1` |
+| Version | `2026.12.15` |
 | Plugin ID | `router` |
 | Channel ID | — |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | Source | `extensions/router` |
 
 ## 2. At a glance
@@ -72,7 +72,7 @@ Failure path: Any failed stage: record a diagnosable error, then retry, reject, 
 ## 5. Quick start
 
 ```bash
-openclaw plugins install "@partme.ai/openclaw-router@2026.7.1"
+openclaw plugins install "@partme.ai/openclaw-router@2026.12.15"
 ```
 
 Start with least-privilege configuration, then launch the Gateway. Validate connectivity, authorization, and recovery in an isolated profile before production use.

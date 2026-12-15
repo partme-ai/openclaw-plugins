@@ -1,6 +1,6 @@
 {
   "name": "@partme.ai/openclaw-router",
-  "version": "2026.11.16",
+  "version": "2026.12.15",
   "type": "module",
   "description": "OpenClaw 跨渠道消息路由 — 持久 Outbox、重试、去重与 DLQ",
   "license": "MIT",
@@ -38,19 +38,21 @@
     "openclaw": ">=2026.11.3"
   },
   "devDependencies": {
+    "@types/node": "^22.0.0",
+    "openclaw": "2026.12.11",
     "@vitest/coverage-v8": "^4.1.6",
     "tsup": "^8.2.0",
     "typescript": "^5.7.0",
     "vitest": "^4.1.6",
-    "@partme.ai/openclaw-message-sdk": "workspace:^2026.11.16"
+    "@partme.ai/openclaw-message-sdk": "workspace:^2026.12.15"
   },
   "openclaw": {
     "extensions": [
       "./dist/index.js"
     ],
     "build": {
-      "openclawVersion": "2026.11.3",
-      "pluginSdkVersion": "2026.11.3"
+      "openclawVersion": "2026.12.11",
+      "pluginSdkVersion": "2026.12.11"
     },
     "compat": {
       "pluginApi": ">=2026.11.3",

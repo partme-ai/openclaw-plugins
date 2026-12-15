@@ -14,10 +14,10 @@ Provides topic bindings, consumption retries, and reply publishing. Component ty
 | Item | Value |
 |---|---|
 | npm package | `@partme.ai/openclaw-rocketmq` |
-| Version | `2026.7.1` |
+| Version | `2026.12.15` |
 | Plugin ID | `rocketmq` |
 | Channel ID | `rocketmq` |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | Source | `extensions/rocketmq` |
 
 ## 2. At a glance
@@ -72,7 +72,7 @@ Failure path: Any failed stage: record a diagnosable error, then retry, reject, 
 ## 5. Quick start
 
 ```bash
-openclaw plugins install "@partme.ai/openclaw-rocketmq@2026.7.1"
+openclaw plugins install "@partme.ai/openclaw-rocketmq@2026.12.15"
 ```
 
 Start with least-privilege configuration, then launch the Gateway. Validate connectivity, authorization, and recovery in an isolated profile before production use.
@@ -182,7 +182,7 @@ flowchart LR
 openclaw plugins install @partme.ai/openclaw-rocketmq
 ```
 
-Requires `@partme.ai/openclaw-message-sdk >= 2026.7.1` and OpenClaw >= 2026.7.1.
+Requires `@partme.ai/openclaw-message-sdk >= 2026.12.15` and OpenClaw >= 2026.11.3.
 
 ### Minimal Configuration
 

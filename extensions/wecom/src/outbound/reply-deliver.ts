@@ -32,6 +32,7 @@ import {
   MIME_BY_EXT,
   truncateUtf8Bytes,
 } from "../webhook/inbound-helpers.js";
+import { getExtendedMediaLocalRoots, readGuardedLocalMediaFile } from "../media/media-path-guard.js";
 import { deliverTemplateCardIfPresent } from "./template-card.js";
 import { handleBotWindowNearTimeout } from "./bot-window.js";
 import { deliverMediaLoadError, deliverNonImageMedia } from "./media-deliver.js";
@@ -61,6 +62,12 @@ export async function deliverWecomReply(ctx: DeliverWecomReplyContext): Promise<
   const streamingConfig = resolveWecomStreamingConfig(target.account);
   const templates = resolveWecomTemplates(target.account);
 
+  const readLocalFile = async (filePath: string, maxBytes: number) => {
+    const allowedRoots = await getExtendedMediaLocalRoots(target.account.config);
+    const loaded = await readGuardedLocalMediaFile({ filePath, allowedRoots, maxBytes });
+    if (!loaded.ok) throw new Error(loaded.error);
+    return loaded.buffer;
+  };
   const pre = await preprocessOutboundReply({
     payload,
     formatReasoning: formatReasoningMessage,
@@ -89,6 +96,7 @@ export async function deliverWecomReply(ctx: DeliverWecomReplyContext): Promise<
       try {
         const loaded = await resolveOutboundMedia({
           pathOrUrl: p,
+          readLocalFile,
           mimeByExt: MIME_BY_EXT,
           fetchRemoteMedia: core.channel.media.fetchRemoteMedia,
         });
@@ -112,6 +120,7 @@ export async function deliverWecomReply(ctx: DeliverWecomReplyContext): Promise<
     try {
       const loaded = await resolveOutboundMedia({
         pathOrUrl: mPath,
+        readLocalFile,
         mimeByExt: MIME_BY_EXT,
         fetchRemoteMedia: core.channel.media.fetchRemoteMedia,
       });

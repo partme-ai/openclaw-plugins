@@ -14,10 +14,10 @@
 | 项目 | 内容 |
 |---|---|
 | npm 包 | `@partme.ai/openclaw-message-sdk` |
-| 当前版本 | `2026.7.1` |
+| 当前版本 | `2026.12.15` |
 | 插件 ID | `message-sdk` |
 | Channel ID | — |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | 源码目录 | `extensions/message-sdk` |
 
 ## 2. 一眼看懂
@@ -72,7 +72,7 @@
 ## 5. 快速开始
 
 ```bash
-npm install "@partme.ai/openclaw-message-sdk@2026.7.1"
+npm install "@partme.ai/openclaw-message-sdk@2026.12.15"
 ```
 
 安装后先按最小权限配置，再启动 Gateway；生产环境应在隔离配置目录中完成连通性、权限和失败恢复验证。
@@ -126,7 +126,7 @@ pnpm --filter "@partme.ai/openclaw-message-sdk" build
 - **文件工具** — MIME/扩展名映射、文件分类
 - **AI 能力模块** — ASR 语音识别、OCR 文字识别、TTS 语音合成（按需引入）
 
-SDK 的直接运行时依赖只有 `undici`；它作为 OpenClaw 插件运行时共享库，要求 `openclaw >= 2026.7.1` peer，`prom-client` 仅在指标能力启用时可选。纯设备端或异构系统应使用仓库顶层 `sdk/typescript`，不要把插件运行时包当成无 OpenClaw 依赖的通用协议包。TypeScript 消费者使用编译后的声明文件，并显式获取 Node 类型 peer。
+SDK 的直接运行时依赖只有 `undici`；它作为 OpenClaw 插件运行时共享库，要求 `openclaw >= 2026.11.3` peer，`prom-client` 仅在指标能力启用时可选。纯设备端或异构系统应使用仓库顶层 `sdk/typescript`，不要把插件运行时包当成无 OpenClaw 依赖的通用协议包。TypeScript 消费者使用编译后的声明文件，并显式获取 Node 类型 peer。
 
 ### 核心设计原则
 
@@ -163,7 +163,7 @@ SDK 的直接运行时依赖只有 `undici`；它作为 OpenClaw 插件运行时
 │ reply → serialize / media guard → deliver 回调 │
 └──────────────────────┬────────────────────────┘
                        ▼
-              OpenClaw 2026.7.1 Agent
+              OpenClaw 2026.12.11 Agent
 
 边界：SDK 不拥有 Broker 持久化、跨进程 exactly-once 或渠道凭据生命周期
 ```
@@ -196,7 +196,7 @@ SDK 统一消息结构和可复用的进程内机制，但不拥有 Broker ACK�
         │
         ├─ verify:package ───→ JS/DTS 均存在且可 import
         ├─ verify:consumers ─→ 82 个生产源码 / 15 子路径 / 138 命名符号
-        ├─ verify:openclaw ──→ OpenClaw >= 2026.7.1 + 5 个 Hook Runtime 符号
+        ├─ verify:openclaw ──→ OpenClaw >= 2026.11.3 + 5 个 Hook Runtime 符号
         └─ benchmark ────────→ Envelope / Queue 数量级退化保护
                                 │
                                 ▼

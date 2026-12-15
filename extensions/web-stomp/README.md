@@ -14,10 +14,10 @@ Provides STOMP access for browsers and the Spring ecosystem. Component type: **S
 | Item | Value |
 |---|---|
 | npm package | `@partme.ai/openclaw-web-stomp` |
-| Version | `2026.7.1` |
+| Version | `2026.12.15` |
 | Plugin ID | `web-stomp` |
 | Channel ID | `stomp` |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | Source | `extensions/web-stomp` |
 
 ## 2. At a glance
@@ -72,7 +72,7 @@ Failure path: Any failed stage: record a diagnosable error, then retry, reject, 
 ## 5. Quick start
 
 ```bash
-openclaw plugins install "@partme.ai/openclaw-web-stomp@2026.7.1"
+openclaw plugins install "@partme.ai/openclaw-web-stomp@2026.12.15"
 ```
 
 Start with least-privilege configuration, then launch the Gateway. Validate connectivity, authorization, and recovery in an isolated profile before production use.
@@ -112,7 +112,7 @@ The original configuration tables, protocol details, examples, and troubleshooti
 <!-- README_STANDARD_END -->
 
 
-STOMP 1.2 over WebSocket/WSS for OpenClaw 2026.7.1. The plugin accepts authenticated browser or service connections, routes `SEND` frames to an allowlisted Agent, and exposes that connection's Agent replies as `MESSAGE` frames.
+STOMP 1.2 over WebSocket/WSS for OpenClaw 2026.12.11. The plugin accepts authenticated browser or service connections, routes `SEND` frames to an allowlisted Agent, and exposes that connection's Agent replies as `MESSAGE` frames.
 
 [中文说明](README.zh-CN.md)
 

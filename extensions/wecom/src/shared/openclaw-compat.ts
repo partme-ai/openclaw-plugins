@@ -14,7 +14,7 @@
 import * as path from "node:path";
 import * as os from "node:os";
 import { fileURLToPath } from "node:url";
-import { fetchWithSsrFGuard } from "../runtime/runtime-api.js";
+import { fetchRemoteMedia } from "openclaw/plugin-sdk/media-runtime";
 import { readGuardedLocalMediaFile } from "../media/media-path-guard.js";
 import { resolveStateDir } from "../state/state-dir-resolve.js";
 
@@ -57,33 +57,12 @@ export type DetectMimeOptions = {
 // ============================================================================
 
 interface SdkExports {
-  loadOutboundMediaFromUrl?: (url: string, opts?: OutboundMediaLoadOptions) => Promise<WebMediaResult>;
   detectMime?: (opts: DetectMimeOptions) => Promise<string | undefined>;
-  getDefaultMediaLocalRoots?: () => readonly string[];
-  addWildcardAllowFrom?: (allowFrom: string[]) => string[];
 }
 
-const _sdkReady: Promise<SdkExports> = import("openclaw/plugin-sdk/core")
-  .then((sdk: any) => {
-    const exports: SdkExports = {};
-    if (typeof sdk.loadOutboundMediaFromUrl === "function") {
-      exports.loadOutboundMediaFromUrl = sdk.loadOutboundMediaFromUrl;
-    }
-    if (typeof sdk.detectMime === "function") {
-      exports.detectMime = sdk.detectMime;
-    }
-    if (typeof sdk.getDefaultMediaLocalRoots === "function") {
-      exports.getDefaultMediaLocalRoots = sdk.getDefaultMediaLocalRoots;
-    }
-    if (typeof sdk.addWildcardAllowFrom === "function") {
-      exports.addWildcardAllowFrom = sdk.addWildcardAllowFrom;
-    }
-    return exports;
-  })
-  .catch(() => {
-    // openclaw/plugin-sdk 不可用或版本过低，全部使用 fallback
-    return {} as SdkExports;
-  });
+const _sdkReady: Promise<SdkExports> = import("openclaw/plugin-sdk/media-mime")
+  .then(({ detectMime }) => ({ detectMime }))
+  .catch(() => ({}));
 
 // 同时尝试从 plugin-sdk/setup 模块探测（缓存同步可用的引用）
 let _cachedAddWildcardAllowFrom: ((allowFrom: string[]) => string[]) | undefined;
@@ -95,13 +74,6 @@ const _setupSdkReady: Promise<void> = import("openclaw/plugin-sdk/setup")
     }
   })
   .catch(() => { /* plugin-sdk/setup 不可用 */ });
-
-// 同时也从 core 模块的结果中缓存
-_sdkReady.then((sdk) => {
-  if (!_cachedAddWildcardAllowFrom && sdk.addWildcardAllowFrom) {
-    _cachedAddWildcardAllowFrom = sdk.addWildcardAllowFrom;
-  }
-});
 
 // ============================================================================
 // detectMime —— 检测 MIME 类型
@@ -218,54 +190,6 @@ export async function detectMime(
 // ============================================================================
 
 /** 从远程 URL 获取媒体 */
-async function fetchRemoteMedia(
-  url: string,
-  maxBytes?: number,
-): Promise<{ buffer: Buffer; contentType?: string; fileName?: string }> {
-  const { response: res, release } = await fetchWithSsrFGuard({
-    url,
-    maxRedirects: 3,
-  });
-  try {
-    if (!res.ok) {
-      throw new Error(`Failed to fetch media from ${url}: HTTP ${res.status} ${res.statusText}`);
-    }
-
-    const buffer = Buffer.from(await res.arrayBuffer());
-    if (maxBytes && buffer.length > maxBytes) {
-      throw new Error(`Media from ${url} exceeds max size (${buffer.length} > ${maxBytes})`);
-    }
-
-    const headerMime = res.headers.get("content-type")?.split(";")?.[0]?.trim();
-
-    let fileName: string | undefined;
-    const disposition = res.headers.get("content-disposition");
-    if (disposition) {
-      const match = /filename\*?\s*=\s*(?:UTF-8''|")?([^";]+)/i.exec(disposition);
-      if (match?.[1]) {
-        try {
-          fileName = path.basename(decodeURIComponent(match[1].replace(/["']/g, "").trim()));
-        } catch {
-          fileName = path.basename(match[1].replace(/["']/g, "").trim());
-        }
-      }
-    }
-    if (!fileName) {
-      try {
-        const parsed = new URL(url);
-        const base = path.basename(parsed.pathname);
-        if (base && base.includes(".")) fileName = base;
-      } catch { /* ignore */ }
-    }
-
-    const contentType = await detectMimeFallback({ buffer, headerMime, filePath: fileName ?? url });
-
-    return { buffer, contentType, fileName };
-  } finally {
-    await release();
-  }
-}
-
 /** 展开 ~ 为用户主目录 */
 function resolveUserPath(p: string): string {
   if (p.startsWith("~")) {
@@ -274,12 +198,12 @@ function resolveUserPath(p: string): string {
   return p;
 }
 
-/** fallback 版 loadOutboundMediaFromUrl，参考 weclaw/src/web/media.ts */
-async function loadOutboundMediaFromUrlFallback(
+/** 远程媒体委托宿主执行大小和网络限制，本地媒体必须通过渠道根目录检查。 */
+export async function loadOutboundMediaFromUrl(
   mediaUrl: string,
   options: OutboundMediaLoadOptions = {},
 ): Promise<WebMediaResult> {
-  const { maxBytes, mediaLocalRoots } = options;
+  const { maxBytes = 20 * 1024 * 1024, mediaLocalRoots } = options;
 
   // 去除 MEDIA: 前缀
   mediaUrl = mediaUrl.replace(/^\s*MEDIA\s*:\s*/i, "");
@@ -295,7 +219,7 @@ async function loadOutboundMediaFromUrlFallback(
 
   // 远程 URL
   if (/^https?:\/\//i.test(mediaUrl)) {
-    const fetched = await fetchRemoteMedia(mediaUrl, maxBytes);
+    const fetched = await fetchRemoteMedia({ url: mediaUrl, maxBytes });
     return {
       buffer: fetched.buffer,
       contentType: fetched.contentType,
@@ -326,7 +250,7 @@ async function loadOutboundMediaFromUrlFallback(
     throw new Error(`Local media exceeds max size (${data.length} > ${maxBytes})`);
   }
 
-  const mime = await detectMimeFallback({ buffer: data, filePath: mediaUrl });
+  const mime = await detectMime({ buffer: data, filePath: mediaUrl });
   const fileName = path.basename(mediaUrl) || undefined;
 
   return {
@@ -334,24 +258,6 @@ async function loadOutboundMediaFromUrlFallback(
     contentType: mime,
     fileName,
   };
-}
-
-/**
- * 从 URL 或本地路径加载媒体文件（兼容入口）
- *
- * 优先使用 SDK 版本，不可用时使用 fallback。
- * SDK 版本抛出的业务异常（如 LocalMediaAccessError）会直接透传。
- */
-export async function loadOutboundMediaFromUrl(
-  mediaUrl: string,
-  options: OutboundMediaLoadOptions = {},
-): Promise<WebMediaResult> {
-  const sdk = await _sdkReady;
-
-  if (sdk.loadOutboundMediaFromUrl) {
-    return sdk.loadOutboundMediaFromUrl(mediaUrl, options);
-  }
-  return loadOutboundMediaFromUrlFallback(mediaUrl, options);
 }
 
 // ============================================================================
@@ -370,7 +276,7 @@ function addWildcardAllowFromFallback(allowFrom: string[]): string[] {
  * 向 allowFrom 列表添加通配符 "*"（兼容入口）
  *
  * 当 dmPolicy 为 "open" 时，需要确保 allowFrom 中包含 "*" 以允许所有来源。
- * 优先使用 SDK 版本（plugin-sdk/setup 或 plugin-sdk/core），不可用时使用 fallback。
+ * 优先使用 SDK 版本（plugin-sdk/setup），不可用时使用 fallback。
  *
  * 注意：此函数为同步函数，与 SDK 原始签名一致。
  * SDK 引用在模块加载时异步探测并缓存，调用时同步读取缓存。
@@ -396,24 +302,8 @@ export function addWildcardAllowFrom(allowFrom: string[]): string[] {
  * 优先使用 SDK 版本，不可用时手动构建白名单（与 weclaw/src/media/local-roots.ts 逻辑一致）。
  */
 export async function getDefaultMediaLocalRoots(): Promise<readonly string[]> {
-  const sdk = await _sdkReady;
-
-  if (sdk.getDefaultMediaLocalRoots) {
-    try {
-      return sdk.getDefaultMediaLocalRoots();
-    } catch {
-      // SDK 版本异常，降级到 fallback
-    }
-  }
-
-  // fallback: 手动构建默认白名单
-  const stateDir = path.resolve(resolveStateDir());
-  return [
-    path.join(stateDir, "media"),
-    path.join(stateDir, "agents"),
-    path.join(stateDir, "workspace"),
-    path.join(stateDir, "sandboxes"),
-  ];
+  // 回调没有会话工作区信息，不授予共享 workspace 或其他账号目录。
+  return [path.join(path.resolve(resolveStateDir()), "media")];
 }
 
 export function emptyPluginConfigSchema(): Record<string, unknown> {

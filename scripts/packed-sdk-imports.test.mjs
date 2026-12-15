@@ -13,10 +13,11 @@ test("checks SDK imports in emitted chunks against typed public host exports", (
     'const lazy = () => import("openclaw/plugin-sdk/channel-streaming");',
     'require("openclaw/plugin-sdk/text-runtime");',
     'require("openclaw/plugin-sdk/internal");',
+    'importOpenClawPluginSdk("channel-media");',
     '// import "openclaw/plugin-sdk/comment";',
   ].join("\n");
   assert.deepEqual(checkPackedSdkImports("chunk.js", source, exports), [
-    "openclaw/plugin-sdk/channel-message", "openclaw/plugin-sdk/channel-streaming",
+    "openclaw/plugin-sdk/channel-media", "openclaw/plugin-sdk/channel-message", "openclaw/plugin-sdk/channel-streaming",
     "openclaw/plugin-sdk/internal", "openclaw/plugin-sdk/text-runtime",
   ]);
 });

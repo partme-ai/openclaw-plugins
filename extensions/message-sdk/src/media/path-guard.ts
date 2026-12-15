@@ -173,15 +173,21 @@ let cachedGuard: Promise<PathGuardApi> | null = null;
 export async function getPathGuard(): Promise<PathGuardApi> {
   if (!cachedGuard) {
     cachedGuard = (async () => {
-      const sdk = await importOpenClawPluginSdk<PathGuardApi>("security-runtime");
-      if (
-        sdk &&
-        typeof sdk.readRegularFile === "function" &&
-        typeof sdk.safeEqualSecret === "function"
-      ) {
-        return sdk;
-      }
-      return createLocalPathGuard();
+      const sdk = await importOpenClawPluginSdk<typeof import("openclaw/plugin-sdk/security-runtime")>("security-runtime");
+      const local = createLocalPathGuard();
+      if (!sdk?.readRegularFile) return local;
+      return {
+        ...local,
+        async readRegularFile(filePath: string, options?: PathGuardReadOptions) {
+          const resolved = resolveWithinRoot(filePath, options?.rootDir);
+          const realPath = await fsPromises.realpath(resolved);
+          if (options?.rootDir?.trim()) {
+            assertRealPathWithinRoot(realPath, await fsPromises.realpath(options.rootDir), filePath);
+          }
+          const result = await sdk.readRegularFile({ filePath: realPath, maxBytes: options?.maxBytes });
+          return result.buffer;
+        },
+      };
     })();
   }
   return cachedGuard;

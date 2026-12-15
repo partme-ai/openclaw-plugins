@@ -1,7 +1,8 @@
 {
+  "contracts": { "conversationAccess": ["read"] },
   "id": "tracing",
   "name": "openclaw-tracing",
-  "version": "2026.11.16",
+  "version": "2026.12.15",
   "description": "Bounded OpenTelemetry-compatible tracing for OpenClaw message and tool lifecycles",
   "main": "dist/index.js",
   "activation": {

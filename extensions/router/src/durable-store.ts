@@ -520,7 +520,10 @@ export class DurableRouteStore {
 
   private startHeartbeat(): void {
     this.heartbeatTimer = setInterval(() => {
-      void this.renewLease().catch((error: unknown) => {
+      // 心跳与关闭共用写锁，释放租约前必须等正在执行的续约结束。
+      void this.lock(async () => {
+        if (this.initialized && this.heartbeatTimer) await this.renewLease();
+      }).catch((error: unknown) => {
         this.leaseError = new Error(`[router] writer lease heartbeat failed: ${redactRouterError(error)}`);
       });
     }, this.config.delivery.lockHeartbeatMs);
@@ -534,7 +537,14 @@ export class DurableRouteStore {
   }
 
   private async writeLeaseOwner(): Promise<void> {
-    await writeFile(this.leaseOwnerPath, `${JSON.stringify(this.leaseOwner)}\n`, { encoding: "utf8", mode: 0o600 });
+    const temporary = `${this.leaseOwnerPath}.${this.leaseOwner.token}.tmp`;
+    try {
+      await writeFile(temporary, `${JSON.stringify(this.leaseOwner)}\n`, { encoding: "utf8", mode: 0o600 });
+      await rename(temporary, this.leaseOwnerPath);
+    } catch (error) {
+      await rm(temporary, { force: true });
+      throw error;
+    }
   }
 
   private async releaseLease(): Promise<void> {

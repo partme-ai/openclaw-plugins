@@ -14,10 +14,10 @@
 | 项目 | 内容 |
 |---|---|
 | npm 包 | `@partme.ai/openclaw-web-stomp` |
-| 当前版本 | `2026.7.1` |
+| 当前版本 | `2026.12.15` |
 | 插件 ID | `web-stomp` |
 | Channel ID | `stomp` |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | 源码目录 | `extensions/web-stomp` |
 
 ## 2. 一眼看懂
@@ -72,7 +72,7 @@ Web STOMP 消息与订阅状态
 ## 5. 快速开始
 
 ```bash
-openclaw plugins install "@partme.ai/openclaw-web-stomp@2026.7.1"
+openclaw plugins install "@partme.ai/openclaw-web-stomp@2026.12.15"
 ```
 
 安装后先按最小权限配置，再启动 Gateway；生产环境应在隔离配置目录中完成连通性、权限和失败恢复验证。
@@ -112,7 +112,7 @@ pnpm --filter "@partme.ai/openclaw-web-stomp" build
 <!-- README_STANDARD_END -->
 
 
-面向 OpenClaw 2026.7.1 的 STOMP 1.2 over WebSocket/WSS 渠道插件。它接收经过认证的浏览器或服务端连接，将 `SEND` 帧路由到白名单内的 Agent，并通过 `MESSAGE` 帧返回该连接对应的 Agent 回复。
+面向 OpenClaw 2026.12.11 的 STOMP 1.2 over WebSocket/WSS 渠道插件。它接收经过认证的浏览器或服务端连接，将 `SEND` 帧路由到白名单内的 Agent，并通过 `MESSAGE` 帧返回该连接对应的 Agent 回复。
 
 [English](README.md)
 
@@ -435,6 +435,6 @@ pnpm --filter @partme.ai/openclaw-web-stomp test
 pnpm --filter @partme.ai/openclaw-web-stomp build
 ```
 
-2026-07-17 本地门禁覆盖同一毫秒多条投递的累计 ACK 顺序、累计 NACK、取消订阅后的 ACK 清理、显式 `message-id` 幂等、官方 ESM 脱敏、WebSocket 写出确认和可交付回复的停机排空回归。最终测试数量、build、覆盖率、tarball 与 OpenClaw 2026.7.1 E2E 结果见生产优化计划。
+2026-07-17 本地门禁覆盖同一毫秒多条投递的累计 ACK 顺序、累计 NACK、取消订阅后的 ACK 清理、显式 `message-id` 幂等、官方 ESM 脱敏、WebSocket 写出确认和可交付回复的停机排空回归。最终测试数量、build、覆盖率、tarball 与 OpenClaw 2026.12.11 E2E 结果见生产优化计划。
 
 许可证：MIT。

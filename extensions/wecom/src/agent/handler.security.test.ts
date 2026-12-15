@@ -69,6 +69,25 @@ function verifiedPost(parsed: Record<string, unknown>) {
 }
 
 describe("handleAgentWebhook security boundary", () => {
+  it("只有持久化完成才能确认，追加失败返回可重试状态", async () => {
+    for (const fail of [true, false]) {
+      const res = response();
+      const admit = vi.fn(async () => {
+        expect(res.body).toBe("");
+        if (fail) throw new Error("append failed");
+        return { kind: "durable" };
+      });
+      await handleAgentWebhook({
+        req: request(), res, agent, config: {}, core: {}, ingress: { admit },
+        verifiedPost: verifiedPost({ AgentID: 42, MsgType: "text", FromUserName: "member", MsgId: "42", Content: "hello" }),
+      } as never);
+      expect(admit).toHaveBeenCalledOnce();
+      expect(claimInbound).not.toHaveBeenCalled();
+      expect(res.statusCode).toBe(fail ? 503 : 200);
+      expect(res.body === "success").toBe(!fail);
+    }
+  });
+
   beforeEach(() => {
     vi.clearAllMocks();
     claimInbound.mockResolvedValue(true);

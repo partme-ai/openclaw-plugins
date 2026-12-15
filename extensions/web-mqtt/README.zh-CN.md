@@ -24,10 +24,10 @@
 | 项目 | 内容 |
 |---|---|
 | npm 包 | `@partme.ai/openclaw-web-mqtt` |
-| 当前版本 | `2026.7.1` |
+| 当前版本 | `2026.12.15` |
 | 插件 ID | `web-mqtt` |
 | Channel ID | `mqtt-ws` |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | 源码目录 | `extensions/web-mqtt` |
 
 ## 2. 一眼看懂
@@ -82,7 +82,7 @@ Web MQTT 消息
 ## 5. 快速开始
 
 ```bash
-openclaw plugins install "@partme.ai/openclaw-web-mqtt@2026.7.1"
+openclaw plugins install "@partme.ai/openclaw-web-mqtt@2026.12.15"
 ```
 
 安装后先按最小权限配置，再启动 Gateway；生产环境应在隔离配置目录中完成连通性、权限和失败恢复验证。
@@ -237,7 +237,7 @@ sequenceDiagram
 
 ### 前置条件
 
-- OpenClaw `>= 2026.7.1`
+- OpenClaw `>= 2026.11.3`
 - Node.js `>=22.22.3 <23`、`>=24.15.0 <25` 或 `>=25.9.0`
 
 ### 安装
@@ -246,7 +246,7 @@ sequenceDiagram
 openclaw plugins install @partme.ai/openclaw-web-mqtt
 ```
 
-最低依赖：`@partme.ai/openclaw-message-sdk >= 2026.7.1`。
+最低依赖：`@partme.ai/openclaw-message-sdk >= 2026.12.15`。
 
 ### message-sdk 复用
 

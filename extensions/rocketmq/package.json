@@ -1,6 +1,6 @@
 {
   "name": "@partme.ai/openclaw-rocketmq",
-  "version": "2026.11.16",
+  "version": "2026.12.15",
   "description": "RocketMQ channel plugin for OpenClaw with producer and push-consumer integration.",
   "type": "module",
   "main": "dist/index.js",
@@ -57,8 +57,8 @@
       "minHostVersion": ">=2026.11.3"
     },
     "build": {
-      "openclawVersion": "2026.11.3",
-      "pluginSdkVersion": "2026.11.3"
+      "openclawVersion": "2026.12.11",
+      "pluginSdkVersion": "2026.12.11"
     },
     "compat": {
       "pluginApi": ">=2026.11.3",
@@ -67,9 +67,10 @@
   },
   "dependencies": {
     "rocketmq-client-nodejs": "^1.0.7",
-    "@partme.ai/openclaw-message-sdk": "workspace:^2026.11.16"
+    "@partme.ai/openclaw-message-sdk": "workspace:^2026.12.15"
   },
   "devDependencies": {
+    "openclaw": "2026.12.11",
     "@eslint/js": "^10.0.1",
     "@types/node": "^25.8.0",
     "tsup": "^8.5.1",

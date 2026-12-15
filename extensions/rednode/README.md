@@ -14,10 +14,10 @@ Provides explicitly registered RedNote merchant API tools. Component type: **Cap
 | Item | Value |
 |---|---|
 | npm package | `@partme.ai/openclaw-rednode` |
-| Version | `2026.7.1` |
+| Version | `2026.12.15` |
 | Plugin ID | `rednode` |
 | Channel ID | — |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | Source | `extensions/rednode` |
 
 ## 2. At a glance
@@ -72,7 +72,7 @@ Failure path: Any failed stage: record a diagnosable error, then retry, reject, 
 ## 5. Quick start
 
 ```bash
-openclaw plugins install "@partme.ai/openclaw-rednode@2026.7.1"
+openclaw plugins install "@partme.ai/openclaw-rednode@2026.12.15"
 ```
 
 Start with least-privilege configuration, then launch the Gateway. Validate connectivity, authorization, and recovery in an isolated profile before production use.
@@ -112,7 +112,7 @@ The original configuration tables, protocol details, examples, and troubleshooti
 <!-- README_STANDARD_END -->
 
 
-Allowlisted RED Ark Open API capability for OpenClaw 2026.7.1. It is not a messaging, content-publishing, or browser-automation channel.
+Allowlisted RED Ark Open API capability for OpenClaw 2026.12.11. It is not a messaging, content-publishing, or browser-automation channel.
 
 The client follows the official Ark contract: JSON requests, `timestamp` / `app-key` / `sign` headers, and MD5 of the API path plus sorted query/header parameters plus app-secret. Production uses `https://ark.xiaohongshu.com`; the explicitly selected sandbox uses `http://flssandbox.xiaohongshu.com`.
 
@@ -120,7 +120,7 @@ The text diagram remains useful in terminals, code review, and raw Markdown; the
 
 ```text
 ┌───────────────────────────────────────────────────────────────────┐
-│                  OpenClaw Gateway 2026.7.1                       │
+│                  OpenClaw Gateway 2026.11.3                       │
 ├───────────────────────────────────────────────────────────────────┤
 │ Owner / Agent                                                     │
 │      │ operation + path/query/body                                │
@@ -155,6 +155,6 @@ Only idempotent GET calls retry network failures and the officially documented H
 
 Configure `appKey`, `appSecret`, and one or more `{ name, method, apiPath }` operations under `plugins.entries.rednode.config`. Credentials can instead use `XHS_APP_KEY` and `XHS_APP_SECRET`. `maxConcurrentRequests` defaults to 8 and fails fast at capacity; `maxRequestsPerMinute` remains a per-process attempt limit. `RednodeClient.status()` exposes sanitized counters only for its own execution process; it is deliberately not presented as Gateway-global state because OpenClaw CLI Agents may execute tools in separate processes. Production-wide metrics and quotas require a shared metrics or egress-rate-limit backend. POST and PUT calls require `confirm: true`. Confirmation is only a technical accidental-invocation guard, not platform moderation, business approval, compliance review, or human authorization. This is an Ark merchant API tool, not a messaging/Webhook channel or an OAuth client.
 
-Run the installed-artifact contract with `node scripts/e2e/run-e2e.mjs --plugins rednode --skip-browser`. It packs and installs the plugin into an isolated OpenClaw 2026.7.1 profile, performs a real Agent Tool round trip, independently verifies the Ark MD5 signature, forces one safe GET retry, and checks that the Tool Result returns to the model transcript.
+Run the installed-artifact contract with `node scripts/e2e/run-e2e.mjs --plugins rednode --skip-browser`. It packs and installs the plugin into an isolated OpenClaw 2026.12.11 profile, performs a real Agent Tool round trip, independently verifies the Ark MD5 signature, forces one safe GET retry, and checks that the Tool Result returns to the model transcript.
 
 See [README.zh-CN.md](./README.zh-CN.md) and the official [request signing example](https://school.xiaohongshu.com/en/open/quick-start/sign.html).

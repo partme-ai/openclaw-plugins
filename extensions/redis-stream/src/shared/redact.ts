@@ -5,7 +5,7 @@
  * URL userinfo、当前配置凭据，移除控制字符并限制长度，避免 Redis ACL 密码泄漏。
  */
 import type { RedisChannelConfig } from "../types.js";
-import { redactSensitiveText as redactOpenClawSensitiveText } from "openclaw/plugin-sdk/security-runtime";
+import { redactSensitiveText as redactOpenClawSensitiveText } from "openclaw/plugin-sdk/logging-core";
 
 export function redactRedisError(
   value: unknown,

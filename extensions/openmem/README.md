@@ -14,10 +14,10 @@ Connects OpenMem as a pluggable memory backend. Component type: **External memor
 | Item | Value |
 |---|---|
 | npm package | `@partme.ai/openclaw-openmem` |
-| Version | `2026.7.1` |
+| Version | `2026.12.15` |
 | Plugin ID | `openmem` |
 | Channel ID | — |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | Source | `extensions/openmem` |
 
 ## 2. At a glance
@@ -72,7 +72,7 @@ Failure path: Any failed stage: record a diagnosable error, then retry, reject, 
 ## 5. Quick start
 
 ```bash
-openclaw plugins install "@partme.ai/openclaw-openmem@2026.7.1"
+openclaw plugins install "@partme.ai/openclaw-openmem@2026.12.15"
 ```
 
 Start with least-privilege configuration, then launch the Gateway. Validate connectivity, authorization, and recovery in an isolated profile before production use.
@@ -271,7 +271,7 @@ pnpm --filter @partme.ai/openclaw-openmem build
 OPENCLAW_E2E_HOST_GATEWAY=1 node scripts/e2e/run-e2e.mjs --plugins openmem --skip-browser
 ```
 
-The 2026-07-17 gate passes 32 tests plus a tarball-installed OpenClaw 2026.7.1 E2E against the real workspace OpenMem Server: Agent Turn, ingest, working memory, shutdown-drain commit, archive, Gateway restart, continuity recall, and next-turn prompt injection.
+The 2026-07-17 gate passes 32 tests plus a tarball-installed OpenClaw 2026.12.11 E2E against the real workspace OpenMem Server: Agent Turn, ingest, working memory, shutdown-drain commit, archive, Gateway restart, continuity recall, and next-turn prompt injection.
 
 With the updated OpenMem Sidecar, `GET /sessions/:id/commit` advertises a recoverable, session-idempotent POST. If a persisted commit intent is found after restart, the plugin checks this capability before retrying. It also resolves the pending commit before opening the next ACTIVE session. Older Sidecars do not advertise the protocol, so an uncertain commit still requires manual reconciliation. Full Sidecar snapshots now preserve commit journals. The local tarball-installed OpenClaw 2026.9.6 scenario passed on 2026-10-02; crash-window recovery is covered by targeted tests, not that installed scenario.
 

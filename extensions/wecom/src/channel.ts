@@ -36,6 +36,7 @@ import {
 import type { WeComMultiAccountConfig } from "./config/accounts.js";
 import { CHANNEL_ID, TEXT_CHUNK_LIMIT, WEBHOOK_PATHS } from "./types/const.js";
 import { uploadAndSendMedia } from "./media/media-uploader.js";
+import { startAgentIngress } from "./agent/handler.js";
 import { registerAgentWebhookTarget, deregisterAgentWebhookTarget } from "./agent/webhook.js";
 import { resolveWecomTarget } from "./outbound/target.js";
 import { sendText as sendAgentText, sendMedia as sendAgentMedia, uploadMedia as uploadAgentMedia } from "./agent/api-client.js";
@@ -162,6 +163,12 @@ export const wecomPlugin: ChannelPlugin<ResolvedWeComAccount> = {
   },
   setupWizard: wecomSetupWizard,
   setup: wecomSetupAdapter,
+  agentPrompt: {
+    messageToolHints: () => [
+      "重要：涉及发送图片/视频/语音/文件给用户时，请务必使用 `MEDIA:` 指令。详见 wecom-send-media 这个 skill（技能）。",
+      "重要：当需要向用户发送结构化卡片消息（如通知、投票、按钮选择等）时，请在回复中直接输出 JSON 代码块（```json ... ```），其中 card_type 字段标明卡片类型。详见 wecom-send-template-card 技能。",
+    ],
+  },
   capabilities: {
     chatTypes: ["direct", "group"],
     reactions: false,
@@ -644,9 +651,17 @@ export const wecomPlugin: ChannelPlugin<ResolvedWeComAccount> = {
               `${WEBHOOK_PATHS.AGENT}/${DEFAULT_ACCOUNT_ID}`,
             ];
 
+        const core = getWeComRuntime();
+        const ingress = typeof core.state?.openChannelIngressQueue === "function"
+          ? startAgentIngress({
+              agent, core, config: ctx.cfg,
+              log: (msg) => ctx.log?.info(msg),
+              error: (msg) => ctx.log?.error(msg),
+            }, ctx.abortSignal)
+          : undefined;
         const unregisterTargets = paths.map((p) =>
           registerAgentWebhookTarget({
-            agent,
+            agent, ingress,
             config: ctx.cfg,
             runtime: {
               log: ctx.log?.info ? (msg: string) => ctx.log!.info(msg) : undefined,

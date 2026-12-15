@@ -14,10 +14,10 @@ Provides native TCP STOMP, topic bindings, and cumulative acknowledgement. Compo
 | Item | Value |
 |---|---|
 | npm package | `@partme.ai/openclaw-stomp` |
-| Version | `2026.7.1` |
+| Version | `2026.12.15` |
 | Plugin ID | `stomp` |
 | Channel ID | `stomp-tcp` |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | Source | `extensions/stomp` |
 
 ## 2. At a glance
@@ -72,7 +72,7 @@ Failure path: Any failed stage: record a diagnosable error, then retry, reject, 
 ## 5. Quick start
 
 ```bash
-openclaw plugins install "@partme.ai/openclaw-stomp@2026.7.1"
+openclaw plugins install "@partme.ai/openclaw-stomp@2026.12.15"
 ```
 
 Start with least-privilege configuration, then launch the Gateway. Validate connectivity, authorization, and recovery in an isolated profile before production use.
@@ -112,7 +112,7 @@ The original configuration tables, protocol details, examples, and troubleshooti
 <!-- README_STANDARD_END -->
 
 
-Authenticated STOMP 1.2 over native TCP/TLS for OpenClaw 2026.7.1. This embedded channel accepts bounded STOMP connections, routes `SEND` frames to configured Agents, and returns Agent replies through connection-scoped topics.
+Authenticated STOMP 1.2 over native TCP/TLS for OpenClaw 2026.12.11. This embedded channel accepts bounded STOMP connections, routes `SEND` frames to configured Agents, and returns Agent replies through connection-scoped topics.
 
 [中文说明](README.zh-CN.md)
 

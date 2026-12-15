@@ -1,4 +1,4 @@
-import { redactSensitiveText as redactOpenClawSensitiveText } from "openclaw/plugin-sdk/security-runtime";
+import { redactSensitiveText as redactOpenClawSensitiveText } from "openclaw/plugin-sdk/logging-core";
 
 /**
  * 指标、诊断与健康响应共用的敏感信息脱敏边界。

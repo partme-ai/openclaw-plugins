@@ -14,11 +14,11 @@
 
 `@partme.ai/wecom` connects OpenClaw to WeCom / WeChat Work. It supports Bot WebSocket, Bot HTTP Webhook, and self-built Agent app modes. Use Bot WebSocket for low-friction interactive chat and streaming replies; add Agent mode for proactive sends, Cron delivery, departments, tags, and full outbound file fallback.
 
-Current version: `2026.7.1`. OpenClaw compatibility baseline and Message SDK version: `2026.7.1`. Test counts evolve with the implementation; use the current `pnpm test` output as the source of truth.
+Current version: `2026.12.15`. Minimum OpenClaw: `2026.11.3`. Message SDK: `2026.12.15`. Test counts evolve with the implementation; use the current `pnpm test` output as the source of truth.
 
 ## ✨ Features
 
-`@partme.ai/wecom` absorbs the strong capability set from the WeCom research plugin while matching the current OpenClaw plugin facts: package and message SDK baseline `2026.7.1`, flat `channels.wecom` config, Bot WS priority when `botId` + `secret` exist, Agent coexistence for proactive delivery, and knowledge handled by the independent knowledge plugin.
+`@partme.ai/wecom` absorbs the strong capability set from the WeCom research plugin while matching the current OpenClaw plugin facts: package and message SDK baseline `2026.12.15`, flat `channels.wecom` config, Bot WS priority when `botId` + `secret` exist, Agent coexistence for proactive delivery, and knowledge handled by the independent knowledge plugin.
 
 - 🔗 **Dual-mode**: Bot (WebSocket / Webhook) and Agent (HTTP webhook) can run independently or together.
 - 💬 Supports both direct messages (DM) and group chat.

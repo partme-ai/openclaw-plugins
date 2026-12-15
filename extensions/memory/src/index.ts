@@ -439,7 +439,7 @@ const plugin: OpenClawPluginDefinition = definePluginEntry({
       api.config?.plugins?.entries?.memory?.hooks?.allowConversationAccess === true;
     if (!conversationAccessAllowed) {
       api.logger.warn(
-        "[memory] conversation capture requires plugins.entries.memory.hooks.allowConversationAccess=true; the Memory Host can load, but agent_end persistence will be blocked until this trust policy is enabled",
+        "[memory] conversation capture requires approved conversationAccess or plugins.entries.memory.hooks.allowConversationAccess=true",
       );
     }
 

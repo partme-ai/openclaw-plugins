@@ -35,7 +35,9 @@ export type ResolvedOutboundMedia = {
 export type ResolveOutboundMediaParams = {
   pathOrUrl: string;
   mimeByExt?: Record<string, string>;
-  fetchRemoteMedia?: (params: { url: string }) => Promise<{
+  maxBytes?: number;
+  readLocalFile?: (path: string, maxBytes: number) => Promise<Buffer>;
+  fetchRemoteMedia?: (params: { url: string; maxBytes?: number }) => Promise<{
     buffer: Buffer;
     contentType?: string;
     fileName?: string;
@@ -71,7 +73,7 @@ export function isHttpMediaUrl(pathOrUrl: string): boolean {
 /**
  * 从路径或 URL 加载出站媒体字节。
  *
- * - **远程 URL**：调用 `fetchRemoteMedia` 或 OpenClaw `channel-media` SDK
+ * - **远程 URL**：调用 `fetchRemoteMedia` 或 OpenClaw `media-runtime` SDK
  * - **本机路径**：直接 `fs.readFile`，按扩展名推断 contentType
  *
  * @param params - 解析参数（见 {@link ResolveOutboundMediaParams}）
@@ -90,11 +92,14 @@ export async function resolveOutboundMedia(
   const sourcePath = params.pathOrUrl.trim();
   const mimeByExt = { ...DEFAULT_IMAGE_EXTS, ...params.mimeByExt };
 
+  const maxBytes = params.maxBytes ?? 20 * 1024 * 1024;
+  if (!Number.isSafeInteger(maxBytes) || maxBytes <= 0) throw new RangeError("Invalid maxBytes");
   if (isHttpMediaUrl(sourcePath)) {
     const fetcher =
       params.fetchRemoteMedia ??
       (await resolveDefaultFetchRemoteMedia());
-    const loaded = await fetcher({ url: sourcePath });
+    const loaded = await fetcher({ url: sourcePath, maxBytes });
+    if (loaded.buffer.length > maxBytes) throw new Error("Media exceeds maxBytes");
     return {
       buffer: loaded.buffer,
       contentType: loaded.contentType,
@@ -104,22 +109,25 @@ export async function resolveOutboundMedia(
   }
 
   // 本机路径分支：读取文件并按扩展名推断 MIME
-  const fs = await import("node:fs/promises");
+  const { getPathGuard } = await import("./path-guard.js");
   const pathMod = await import("node:path");
-  const buf = await fs.readFile(sourcePath);
+  const buf = params.readLocalFile
+    ? await params.readLocalFile(sourcePath, maxBytes)
+    : await (await getPathGuard()).readRegularFile(sourcePath, { maxBytes });
+  if (buf.length > maxBytes) throw new Error("Media exceeds maxBytes");
   const filename = pathMod.basename(sourcePath);
   const ext = pathMod.extname(sourcePath).slice(1).toLowerCase();
   const contentType = mimeByExt[ext] ?? "application/octet-stream";
   return { buffer: buf, contentType, filename, sourcePath };
 }
 
-/** 解析 OpenClaw channel-media SDK 提供的默认远程 fetch 实现 */
+/** 解析 OpenClaw media-runtime SDK 提供的默认远程 fetch 实现 */
 async function resolveDefaultFetchRemoteMedia(): Promise<
   NonNullable<ResolveOutboundMediaParams["fetchRemoteMedia"]>
 > {
   const sdk = await importOpenClawPluginSdk<{
     fetchRemoteMedia?: ResolveOutboundMediaParams["fetchRemoteMedia"];
-  }>("channel-media");
+  }>("media-runtime");
   if (typeof sdk?.fetchRemoteMedia === "function") {
     return sdk.fetchRemoteMedia;
   }

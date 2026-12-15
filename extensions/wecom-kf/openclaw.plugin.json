@@ -2,13 +2,14 @@
   "id": "wecom-kf",
   "name": "@partme.ai/wecom-kf",
   "description": "企业微信微信客服插件 — KF 消息收发 + Control Tools（wecom_kf_*）；ICS / agents / skills 为可选运营资产",
-  "version": "2026.11.16",
+  "version": "2026.12.15",
   "main": "dist/index.js",
   "channels": [
     "wecom-kf"
   ],
   "skills": [],
   "contracts": {
+    "conversationAccess": ["read"],
     "tools": ["wecom_kf_list_servicers", "wecom_kf_list_accounts", "wecom_kf_get_account_link", "wecom_kf_transfer_session"]
   },
   "capabilities": {

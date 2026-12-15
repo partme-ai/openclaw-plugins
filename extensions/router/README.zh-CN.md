@@ -14,10 +14,10 @@
 | 项目 | 内容 |
 |---|---|
 | npm 包 | `@partme.ai/openclaw-router` |
-| 当前版本 | `2026.7.1` |
+| 当前版本 | `2026.12.15` |
 | 插件 ID | `router` |
 | Channel ID | — |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | 源码目录 | `extensions/router` |
 
 ## 2. 一眼看懂
@@ -72,7 +72,7 @@ OpenClaw 消息事件
 ## 5. 快速开始
 
 ```bash
-openclaw plugins install "@partme.ai/openclaw-router@2026.7.1"
+openclaw plugins install "@partme.ai/openclaw-router@2026.12.15"
 ```
 
 安装后先按最小权限配置，再启动 Gateway；生产环境应在隔离配置目录中完成连通性、权限和失败恢复验证。

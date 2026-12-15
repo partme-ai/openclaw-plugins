@@ -1,6 +1,6 @@
 {
   "name": "@partme.ai/wecom",
-  "version": "2026.11.16",
+  "version": "2026.12.15",
   "type": "module",
   "description": "OpenClaw WeCom (WeChat Work) intelligent bot channel plugin",
   "main": "./dist/index.js",
@@ -52,8 +52,8 @@
       "minHostVersion": ">=2026.11.3"
     },
     "build": {
-      "openclawVersion": "2026.11.3",
-      "pluginSdkVersion": "2026.11.3"
+      "openclawVersion": "2026.12.11",
+      "pluginSdkVersion": "2026.12.11"
     },
     "compat": {
       "pluginApi": ">=2026.11.3",
@@ -61,7 +61,7 @@
     }
   },
   "dependencies": {
-    "@partme.ai/openclaw-message-sdk": "workspace:^2026.11.16",
+    "@partme.ai/openclaw-message-sdk": "workspace:^2026.12.15",
     "@wecom/aibot-node-sdk": "^1.0.6",
     "fast-xml-parser": "5.10.1",
     "file-type": "22.0.1",
@@ -80,6 +80,7 @@
     }
   },
   "devDependencies": {
+    "openclaw": "2026.12.11",
     "@types/node": "^25.2.0",
     "tsup": "^8.5.0",
     "typescript": "^5.9.3",

@@ -5,15 +5,14 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "yaml";
 
+const BUILD_VERSION = "2026.12.11";
 const HOST_VERSION = "2026.11.3";
 const HOST_RANGE = `>=${HOST_VERSION}`;
 const NODE_RANGE = ">=24.16.0 <25 || >=26.1.0";
 const TEST_NODE = "24.18.0";
 const CONTAINER_IMAGE = `node:${TEST_NODE}-bookworm-slim`;
 
-// Fields already published by these packages at the start of the 2026.11.3 migration.
-// Their removal must not silently pass the host baseline check.
-const REQUIRED_DEV_HOST = new Set(["amap", "douyin", "knowledge", "meituan", "rednode", "wechat", "wechat-ipad"]);
+
 /** Return every host-baseline mismatch without changing the repository. */
 export function checkBaseline(repoRoot) {
   const failures = [];
@@ -47,7 +46,7 @@ export function checkBaseline(repoRoot) {
   const root = readJson("package.json");
   if (root) {
     expect("package.json", "engines.node", root.engines?.node, NODE_RANGE);
-    expect("package.json", "devDependencies.openclaw", root.devDependencies?.openclaw, HOST_VERSION);
+    expect("package.json", "devDependencies.openclaw", root.devDependencies?.openclaw, BUILD_VERSION);
     expect("package.json", "packageManager", root.packageManager, "pnpm@9.0.0");
   }
 
@@ -64,8 +63,8 @@ export function checkBaseline(repoRoot) {
     const pkg = readJson(path);
     if (!pkg) continue;
     expect(path, "engines.node", pkg.engines?.node, NODE_RANGE);
-    if (REQUIRED_DEV_HOST.has(name) || pkg.devDependencies?.openclaw !== undefined) {
-      expect(path, "devDependencies.openclaw", pkg.devDependencies?.openclaw, HOST_VERSION);
+    if (!name.startsWith("_") || pkg.devDependencies?.openclaw !== undefined) {
+      expect(path, "devDependencies.openclaw", pkg.devDependencies?.openclaw, BUILD_VERSION);
     }
     expect(path, "peerDependencies.openclaw", pkg.peerDependencies?.openclaw, HOST_RANGE);
     if (name !== "message-sdk" || pkg.openclaw?.compat?.pluginApi !== undefined) {
@@ -75,10 +74,10 @@ export function checkBaseline(repoRoot) {
       expect(path, "openclaw.compat.minGatewayVersion", pkg.openclaw?.compat?.minGatewayVersion, HOST_VERSION);
     }
     if (name !== "message-sdk" || pkg.openclaw?.build?.openclawVersion !== undefined) {
-      expect(path, "openclaw.build.openclawVersion", pkg.openclaw?.build?.openclawVersion, HOST_VERSION);
+      expect(path, "openclaw.build.openclawVersion", pkg.openclaw?.build?.openclawVersion, BUILD_VERSION);
     }
     if (name !== "message-sdk" || pkg.openclaw?.build?.pluginSdkVersion !== undefined) {
-      expect(path, "openclaw.build.pluginSdkVersion", pkg.openclaw?.build?.pluginSdkVersion, HOST_VERSION);
+      expect(path, "openclaw.build.pluginSdkVersion", pkg.openclaw?.build?.pluginSdkVersion, BUILD_VERSION);
     }
     if (name !== "message-sdk") {
       expect(path, "openclaw.install.minHostVersion", pkg.openclaw?.install?.minHostVersion, HOST_RANGE);
@@ -118,6 +117,6 @@ if (process.argv[1] && realpathSync(resolve(process.argv[1])) === realpathSync(f
     console.error(`OpenClaw baseline failed with ${failures.length} issue(s):\n${failures.map((failure) => `- ${failure}`).join("\n")}`);
     process.exitCode = 1;
   } else {
-    console.log(`OpenClaw ${HOST_VERSION} baseline passed (Node ${TEST_NODE}, pnpm 9.0.0).`);
+    console.log(`OpenClaw build ${BUILD_VERSION}, minimum ${HOST_VERSION} baseline passed (Node ${TEST_NODE}, pnpm 9.0.0).`);
   }
 }

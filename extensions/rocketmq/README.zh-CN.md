@@ -14,10 +14,10 @@
 | 项目 | 内容 |
 |---|---|
 | npm 包 | `@partme.ai/openclaw-rocketmq` |
-| 当前版本 | `2026.7.1` |
+| 当前版本 | `2026.12.15` |
 | 插件 ID | `rocketmq` |
 | Channel ID | `rocketmq` |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | 源码目录 | `extensions/rocketmq` |
 
 ## 2. 一眼看懂
@@ -72,7 +72,7 @@ RocketMQ 消息与消费状态
 ## 5. 快速开始
 
 ```bash
-openclaw plugins install "@partme.ai/openclaw-rocketmq@2026.7.1"
+openclaw plugins install "@partme.ai/openclaw-rocketmq@2026.12.15"
 ```
 
 安装后先按最小权限配置，再启动 Gateway；生产环境应在隔离配置目录中完成连通性、权限和失败恢复验证。
@@ -152,7 +152,7 @@ flowchart LR
     APP["业务系统 / IoT 设备"] -->|"发布入站消息"| BROKER["RocketMQ Proxy + Broker"]
     BROKER --> CONSUMER["PushConsumer<br/>订阅与 Broker 重投"]
     CONSUMER --> ROUTER["Topic + Tag 路由<br/>幂等 claim"]
-    ROUTER --> AGENT["OpenClaw 2026.7.1<br/>Agent Runtime"]
+    ROUTER --> AGENT["OpenClaw 2026.12.11<br/>Agent Runtime"]
     AGENT --> PRODUCER["长连接 Producer<br/>或子进程 one-shot Producer"]
     PRODUCER -->|"发布 Agent 回复"| BROKER
     BROKER --> RESULT["业务回复消费者"]
@@ -186,7 +186,7 @@ flowchart LR
 openclaw plugins install @partme.ai/openclaw-rocketmq
 ```
 
-最低依赖：`@partme.ai/openclaw-message-sdk >= 2026.7.1`、OpenClaw >= 2026.7.1。
+最低依赖：`@partme.ai/openclaw-message-sdk >= 2026.12.15`、OpenClaw >= 2026.11.3。
 
 ### message-sdk 复用
 

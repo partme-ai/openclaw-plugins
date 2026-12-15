@@ -1,6 +1,6 @@
 {
   "name": "@partme.ai/openclaw-memory",
-  "version": "2026.11.16",
+  "version": "2026.12.15",
   "type": "module",
   "description": "多级长期记忆系统 (L0→L3) — 对话录制、记忆提取、场景归纳、用户画像，自动召回",
   "license": "MIT",
@@ -38,6 +38,8 @@
     "openclaw": ">=2026.11.3"
   },
   "devDependencies": {
+    "@types/node": "^22.0.0",
+    "openclaw": "2026.12.11",
     "tsup": "^8.2.0",
     "typescript": "^5.7.0",
     "vitest": "^4.0.0"
@@ -52,8 +54,8 @@
       "minHostVersion": ">=2026.11.3"
     },
     "build": {
-      "openclawVersion": "2026.11.3",
-      "pluginSdkVersion": "2026.11.3"
+      "openclawVersion": "2026.12.11",
+      "pluginSdkVersion": "2026.12.11"
     },
     "compat": {
       "pluginApi": ">=2026.11.3",
@@ -64,6 +66,6 @@
     "node": ">=24.16.0 <25 || >=26.1.0"
   },
   "dependencies": {
-    "@partme.ai/openclaw-message-sdk": "workspace:^2026.11.16"
+    "@partme.ai/openclaw-message-sdk": "workspace:^2026.12.15"
   }
 }

@@ -2,7 +2,7 @@
 /**
  * 迁移 openclaw.json 中的历史插件 ID。默认只预览，传入 --write 才会备份并写回。
  *
- * Usage: node scripts/migrate-plugin-config-ids.mjs --config /path/to/openclaw.json [--write]
+ * Usage: node scripts/migrate-plugin-config-ids.mjs --config /path/to/openclaw.json [--partme-knowledge] [--write]
  */
 
 import { copyFileSync, readFileSync, writeFileSync } from "node:fs";
@@ -16,13 +16,13 @@ const configArg = configIndex >= 0 ? args[configIndex + 1] : null;
 const write = args.includes("--write");
 
 if (!configArg) {
-  console.error("Usage: node scripts/migrate-plugin-config-ids.mjs --config /path/to/openclaw.json [--write]");
+  console.error("Usage: node scripts/migrate-plugin-config-ids.mjs --config /path/to/openclaw.json [--partme-knowledge] [--write]");
   process.exit(1);
 }
 
 const configPath = resolve(configArg);
 const source = JSON.parse(readFileSync(configPath, "utf8"));
-const result = migratePluginConfigIds(source);
+const result = migratePluginConfigIds(source, undefined, { partmeKnowledge: args.includes("--partme-knowledge") });
 
 if (result.conflicts.length > 0) {
   console.error("发现新旧配置冲突，未写入：");

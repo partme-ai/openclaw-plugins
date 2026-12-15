@@ -1,6 +1,6 @@
 {
   "name": "@partme.ai/openclaw-nacos",
-  "version": "2026.11.16",
+  "version": "2026.12.15",
   "description": "OpenClaw plugin — Nacos Config Center merge and Gateway/Hooks naming registration",
   "type": "module",
   "main": "dist/bootstrap.cjs",
@@ -56,6 +56,7 @@
     "node": ">=24.16.0 <25 || >=26.1.0"
   },
   "devDependencies": {
+    "openclaw": "2026.12.11",
     "@types/node": "^22.0.0",
     "tsup": "^8.0.0",
     "typescript": "^5.7.0",
@@ -72,8 +73,8 @@
       "minGatewayVersion": "2026.11.3"
     },
     "build": {
-      "openclawVersion": "2026.11.3",
-      "pluginSdkVersion": "2026.11.3"
+      "openclawVersion": "2026.12.11",
+      "pluginSdkVersion": "2026.12.11"
     },
     "install": {
       "npmSpec": "@partme.ai/openclaw-nacos",

@@ -14,10 +14,10 @@
 | 项目 | 内容 |
 |---|---|
 | npm 包 | `@partme.ai/openclaw-memory` |
-| 当前版本 | `2026.7.1` |
+| 当前版本 | `2026.12.15` |
 | 插件 ID | `memory` |
 | Channel ID | — |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | 源码目录 | `extensions/memory` |
 
 ## 2. 一眼看懂
@@ -72,7 +72,7 @@
 ## 5. 快速开始
 
 ```bash
-openclaw plugins install "@partme.ai/openclaw-memory@2026.7.1"
+openclaw plugins install "@partme.ai/openclaw-memory@2026.12.15"
 ```
 
 安装后先按最小权限配置，再启动 Gateway；生产环境应在隔离配置目录中完成连通性、权限和失败恢复验证。
@@ -124,7 +124,7 @@ pnpm --filter "@partme.ai/openclaw-memory" build
 
 ## 概述
 
-`@partme.ai/openclaw-memory` 为 OpenClaw Agent 提供本地多级长期记忆能力。它实现 OpenClaw 2026.7.1 Memory Host SDK 契约并声明 `kind: "memory"`：`MemorySearchManager` 提供标准搜索面，插件自己的 `before_prompt_build` Hook 负责有界自动召回和上下文注入。
+`@partme.ai/openclaw-memory` 为 OpenClaw Agent 提供本地多级长期记忆能力。它实现 OpenClaw 2026.12.11 Memory Host SDK 契约并声明 `kind: "memory"`：`MemorySearchManager` 提供标准搜索面，插件自己的 `before_prompt_build` Hook 负责有界自动召回和上下文注入。
 
 **零外部依赖** — 数据以 JSONL 保存，使用本地词法召回，无需数据库、嵌入模型或外部 API。它不是向量/语义检索插件。
 
@@ -302,7 +302,7 @@ openclaw plugins install @partme.ai/openclaw-memory
 }
 ```
 
-> `hooks.allowConversationAccess=true` 是 OpenClaw 2026.7.1 对非内置对话 Hook 的显式信任策略。缺少它时插件仍会显示 `loaded`，Memory Host 搜索也会注册，但 `agent_end` 会被宿主阻止，因而不会产生新记忆。
+> `hooks.allowConversationAccess=true` 是 OpenClaw 2026.12.11 对非内置对话 Hook 的显式信任策略。缺少它时插件仍会显示 `loaded`，Memory Host 搜索也会注册，但 `agent_end` 会被宿主阻止，因而不会产生新记忆。
 
 | 字段 | 类型 | 默认值 | 描述 |
 |-------|------|---------|-------------|

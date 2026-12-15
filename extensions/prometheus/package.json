@@ -1,6 +1,6 @@
 {
   "name": "@partme.ai/openclaw-prometheus",
-  "version": "2026.11.16",
+  "version": "2026.12.15",
   "description": "Prometheus metrics exporter for OpenClaw Gateway - built on official plugin runtime, hooks, events, and plugin-owned routes",
   "type": "module",
   "main": "dist/index.js",
@@ -48,6 +48,7 @@
     "directory": "extensions/prometheus"
   },
   "devDependencies": {
+    "openclaw": "2026.12.11",
     "@types/node": "^22.0.0",
     "tsup": "^8.0.0",
     "tsx": "^4.20.6",
@@ -66,8 +67,8 @@
       "minGatewayVersion": "2026.11.3"
     },
     "build": {
-      "openclawVersion": "2026.11.3",
-      "pluginSdkVersion": "2026.11.3"
+      "openclawVersion": "2026.12.11",
+      "pluginSdkVersion": "2026.12.11"
     },
     "install": {
       "npmSpec": "@partme.ai/openclaw-prometheus",

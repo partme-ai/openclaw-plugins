@@ -8,7 +8,7 @@ import type {
   ChannelOutboundAdapter,
   ChannelOutboundContext,
 } from "openclaw/plugin-sdk/channel-contract";
-import { chunkText } from "openclaw/plugin-sdk/reply-runtime";
+import { chunkText } from "openclaw/plugin-sdk/reply-chunking";
 import { sanitizeForPlainText } from "openclaw/plugin-sdk/channel-outbound";
 
 import { DEFAULT_WEBSOCKET_CONFIG } from "./config.js";

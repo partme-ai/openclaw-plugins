@@ -96,6 +96,7 @@ export async function preprocessOutboundReply(
   const parts = await resolveSendableOutboundReplyParts({
     ...params.payload,
     text: payloadText,
+    maxChunkChars: Number.MAX_SAFE_INTEGER,
   });
 
   const textChunks = parts.map((p) => p.text?.trim()).filter(Boolean) as string[];
@@ -120,7 +121,7 @@ export async function preprocessOutboundReply(
   text = stripped;
 
   const mediaUrls = Array.from(
-    new Set([...(params.payload.mediaUrls ?? []), ...mediaFromParts, ...directivePaths]),
+    new Set([...mediaFromParts, ...directivePaths]),
   );
 
   const hasMedia = Boolean(params.payload.hasMedia || mediaUrls.length > 0);

@@ -14,10 +14,10 @@ Wraps explicitly approved Meituan technical-service APIs. Component type: **Capa
 | Item | Value |
 |---|---|
 | npm package | `@partme.ai/openclaw-meituan` |
-| Version | `2026.7.1` |
+| Version | `2026.12.15` |
 | Plugin ID | `meituan` |
 | Channel ID | — |
-| OpenClaw | `>=2026.7.1` |
+| OpenClaw | `>=2026.11.3` |
 | Source | `extensions/meituan` |
 
 ## 2. At a glance
@@ -72,7 +72,7 @@ Failure path: Any failed stage: record a diagnosable error, then retry, reject, 
 ## 5. Quick start
 
 ```bash
-openclaw plugins install "@partme.ai/openclaw-meituan@2026.7.1"
+openclaw plugins install "@partme.ai/openclaw-meituan@2026.12.15"
 ```
 
 Start with least-privilege configuration, then launch the Gateway. Validate connectivity, authorization, and recovery in an isolated profile before production use.
@@ -112,7 +112,7 @@ The original configuration tables, protocol details, examples, and troubleshooti
 <!-- README_STANDARD_END -->
 
 
-Meituan MTOp OpenAPI capability for OpenClaw 2026.7.1. This package is not a chat channel. It invokes only operations explicitly allowlisted from your Meituan application documentation.
+Meituan MTOp OpenAPI capability for OpenClaw 2026.12.11. This package is not a chat channel. It invokes only operations explicitly allowlisted from your Meituan application documentation.
 
 ## What it implements
 
